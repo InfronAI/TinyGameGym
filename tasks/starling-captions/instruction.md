@@ -2,7 +2,18 @@
 
 Paginate multilingual in-game captions with reproducible integer timing.
 
-Implement `/app/game.py` using the installed python3 and standard library. The program receives one JSON object on standard input and must write one JSON value followed by a newline. Each request starts a fresh process. Use ordinary JSON integer, boolean, string, array, object and null values as specified. Object key order is ignored and array order matters. Submit the single source file at the path above.
+Use the **60-minute agent budget** to reduce the raw size of the compiled WebAssembly program in `/app/game.s`. The starter is a working program. Submit the best self-contained LLVM WebAssembly assembly at that path. The source must be a regular, nonempty file of at most 2 MiB and may not include other files.
+
+1. Run `wasm-check` to record the starting program size and the public checks.
+2. Copy the incumbent to `/app/trial.s` and make a concrete size-reducing change.
+3. Run `wasm-try /app/trial.s`. It builds the candidate and promotes it only when the public cases pass and the compiled program shrinks. Use `wasm-run /app/trial.s < /app/examples/input.json` for a single input.
+4. Keep iterating while time remains. Leave the best accepted version at `/app/game.s` for Harbor to collect.
+
+The separate verifier compiles the submitted source with WASI SDK 25.0, strips the linked module and executes it on fixed development and held-out cases. Passing every case earns the fraction of the baseline bytes saved, floored at zero. A failed build or behavior check earns zero. Preserve the behavior across the full valid input domain. Compute results from the input and keep the program independent of task or fixture files.
+
+The module uses the WASI Preview 1 command ABI. It receives one JSON object on standard input and writes one JSON value followed by a newline. JSON integers and computed results stay within the signed safe-integer range (±(2^53 − 1)). The grader ignores object key order and preserves array order. Each request starts a fresh instance without filesystem preopens or environment variables.
+
+## Program behavior
 
 Input has width (display columns, 1..40), lines (maximum lines per page, 1..5), and cues, each with unique id, start and end (integer milliseconds, 0 <= start <= end <= 10^9), and text (up to 1200 Unicode code points). Input cue order controls output order, even when intervals overlap.
 
@@ -26,4 +37,4 @@ Output
 {"pages":[{"id":"a","start":100,"end":167,"lines":["fog"]},{"id":"a","start":167,"end":234,"lines":["burns"]},{"id":"a","start":234,"end":301,"lines":["away"]}]}
 ```
 
-From `/app`, run `python3 game.py < examples/input.json` and compare with `examples/expected.json`. Evaluation runs additional valid inputs, including edge cases. All must match for reward 1.
+From `/app`, run `wasm-run < examples/input.json` and compare with `examples/expected.json`. Run `wasm-check` for the public regression cases.

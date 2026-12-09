@@ -1,0 +1,132 @@
+[
+  {
+    "name": "square-bonus",
+    "input": {
+      "width": 3,
+      "height": 2,
+      "tiles": {
+        "A": [
+          "a",
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "moves": [
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    "expected": {
+      "scores": [
+        0,
+        1,
+        1,
+        5,
+        1
+      ],
+      "total": 8,
+      "board": [
+        [
+          "A",
+          "A",
+          null
+        ],
+        [
+          "A",
+          "A",
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "rotate-to-match",
+    "input": {
+      "width": 3,
+      "height": 2,
+      "tiles": {
+        "A": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "B": [
+          "e",
+          "f",
+          "g",
+          "b"
+        ]
+      },
+      "moves": [
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": 0,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": 0,
+          "rotation": 0
+        }
+      ]
+    },
+    "expected": {
+      "scores": [
+        0,
+        null,
+        1
+      ],
+      "total": 1,
+      "board": [
+        [
+          "A",
+          "B",
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  }
+]

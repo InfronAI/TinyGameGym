@@ -6,3 +6,7 @@ jobs/
 
 *.log
 npm-debug.log*
+
+# Release payloads regenerated from tasks/ and the cards in release/.
+/release/harbor-hub/
+/release/huggingface/

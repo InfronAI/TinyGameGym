@@ -1,7 +1,7 @@
 {
   "name": "tinygamegym",
   "version": "0.1.0",
-  "description": "A suite of standalone Harbor optimization tasks built around tiny WASM-4 and JSON in/out games.",
+  "description": "Twenty standalone Harbor tasks for time-boxed WebAssembly assembly size optimization.",
   "private": true,
   "type": "module",
   "license": "MIT",

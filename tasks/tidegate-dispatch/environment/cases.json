@@ -1,0 +1,84 @@
+[
+  {
+    "name": "wait-for-tide",
+    "input": {
+      "period": 10,
+      "open": 5,
+      "horizon": 22,
+      "vehicles": [
+        {
+          "id": "late",
+          "arrival": 4,
+          "priority": 8,
+          "load": 3
+        },
+        {
+          "id": "small",
+          "arrival": 4,
+          "priority": 0,
+          "load": 1
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "small",
+          4,
+          5
+        ],
+        [
+          "late",
+          10,
+          13
+        ]
+      ],
+      "waiting": []
+    }
+  },
+  {
+    "name": "same-instant",
+    "input": {
+      "period": 10,
+      "open": 10,
+      "horizon": 7,
+      "vehicles": [
+        {
+          "id": "a",
+          "arrival": 0,
+          "priority": 1,
+          "load": 2
+        },
+        {
+          "id": "b",
+          "arrival": 2,
+          "priority": 3,
+          "load": 5
+        },
+        {
+          "id": "c",
+          "arrival": 0,
+          "priority": 0,
+          "load": 1
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "a",
+          0,
+          2
+        ],
+        [
+          "b",
+          2,
+          7
+        ]
+      ],
+      "waiting": [
+        "c"
+      ]
+    }
+  }
+]

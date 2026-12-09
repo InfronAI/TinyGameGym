@@ -1,0 +1,100 @@
+[
+  {
+    "name": "maker-price",
+    "input": {
+      "events": [
+        {
+          "id": "a",
+          "side": "sell",
+          "price": 3,
+          "quantity": 4
+        },
+        {
+          "id": "b",
+          "side": "buy",
+          "price": 5,
+          "quantity": 5
+        }
+      ]
+    },
+    "expected": {
+      "fills": [
+        {
+          "maker": "a",
+          "taker": "b",
+          "price": 3,
+          "quantity": 4
+        }
+      ],
+      "bids": [
+        {
+          "id": "b",
+          "price": 5,
+          "quantity": 1
+        }
+      ],
+      "asks": []
+    }
+  },
+  {
+    "name": "price-time",
+    "input": {
+      "events": [
+        {
+          "id": "a",
+          "side": "sell",
+          "price": 4,
+          "quantity": 3
+        },
+        {
+          "id": "b",
+          "side": "sell",
+          "price": 3,
+          "quantity": 1
+        },
+        {
+          "id": "c",
+          "side": "sell",
+          "price": 4,
+          "quantity": 3
+        },
+        {
+          "id": "d",
+          "side": "buy",
+          "price": 4,
+          "quantity": 5
+        }
+      ]
+    },
+    "expected": {
+      "fills": [
+        {
+          "maker": "b",
+          "taker": "d",
+          "price": 3,
+          "quantity": 1
+        },
+        {
+          "maker": "a",
+          "taker": "d",
+          "price": 4,
+          "quantity": 3
+        },
+        {
+          "maker": "c",
+          "taker": "d",
+          "price": 4,
+          "quantity": 1
+        }
+      ],
+      "bids": [],
+      "asks": [
+        {
+          "id": "c",
+          "price": 4,
+          "quantity": 2
+        }
+      ]
+    }
+  }
+]

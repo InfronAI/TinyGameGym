@@ -1,0 +1,55 @@
+[
+  {
+    "name": "chain",
+    "input": {
+      "grid": [
+        "FTTT"
+      ],
+      "turns": [
+        {
+          "wind": "E",
+          "water": []
+        },
+        {
+          "wind": "E",
+          "water": []
+        }
+      ]
+    },
+    "expected": {
+      "grid": [
+        "AAFT"
+      ],
+      "ignitions": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "name": "simultaneous",
+    "input": {
+      "grid": [
+        ".F.",
+        "FTT",
+        "..."
+      ],
+      "turns": [
+        {
+          "wind": null,
+          "water": []
+        }
+      ]
+    },
+    "expected": {
+      "grid": [
+        ".A.",
+        "AFT",
+        "..."
+      ],
+      "ignitions": [
+        1
+      ]
+    }
+  }
+]

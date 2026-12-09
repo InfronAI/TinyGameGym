@@ -1,20 +1,21 @@
 schema_version = "1.3"
-artifacts = ["/app/game.mjs"]
+artifacts = ["/app/game.s"]
 
 [task]
 name = "tinygamegym/ember-orchard"
-description = "Advance a turn-based orchard with wind-biased fire and irrigation that acts before ignition."
-keywords = ["javascript", "cellular-automata", "simulation", "turn-based"]
+description = "Shrink the WebAssembly program that powers this task. Advance a turn-based orchard with wind-biased fire and irrigation that acts before ignition."
+keywords = ["webassembly", "assembly", "optimization", "cellular-automata", "simulation", "turn-based"]
 
 [metadata]
 difficulty = "medium"
 category = "programming"
 
 [agent]
-timeout_sec = 1800.0
+user = "agent"
+timeout_sec = 3600.0
 
 [environment]
-build_timeout_sec = 300.0
+build_timeout_sec = 600.0
 cpus = 1
 memory_mb = 1024
 storage_mb = 2048
@@ -24,7 +25,7 @@ timeout_sec = 120.0
 environment_mode = "separate"
 
 [verifier.environment]
-build_timeout_sec = 300.0
+build_timeout_sec = 600.0
 cpus = 1
 memory_mb = 1024
 storage_mb = 2048

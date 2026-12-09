@@ -1,0 +1,129 @@
+[
+  {
+    "name": "timing-and-chord",
+    "input": {
+      "notes": [
+        [
+          100,
+          1
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          230,
+          0
+        ],
+        [
+          400,
+          1
+        ]
+      ],
+      "presses": [
+        [
+          220,
+          0
+        ],
+        [
+          90,
+          0
+        ],
+        [
+          90,
+          1
+        ],
+        [
+          480,
+          1
+        ]
+      ],
+      "offset": 10
+    },
+    "expected": {
+      "hits": [
+        [
+          1,
+          1,
+          "perfect"
+        ],
+        [
+          2,
+          0,
+          "perfect"
+        ],
+        [
+          0,
+          2,
+          "perfect"
+        ],
+        [
+          3,
+          3,
+          "good"
+        ]
+      ],
+      "misses": [],
+      "strays": [],
+      "score": 390,
+      "bestCombo": 4
+    }
+  },
+  {
+    "name": "ties",
+    "input": {
+      "notes": [
+        [
+          90,
+          0
+        ],
+        [
+          110,
+          0
+        ],
+        [
+          90,
+          0
+        ]
+      ],
+      "presses": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "offset": 0
+    },
+    "expected": {
+      "hits": [
+        [
+          0,
+          0,
+          "perfect"
+        ],
+        [
+          1,
+          2,
+          "perfect"
+        ],
+        [
+          2,
+          1,
+          "perfect"
+        ]
+      ],
+      "misses": [],
+      "strays": [],
+      "score": 315,
+      "bestCombo": 3
+    }
+  }
+]

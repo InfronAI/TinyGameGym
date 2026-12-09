@@ -1,3 +1,3 @@
 #!/bin/sh
 set -eu
-cp "$(dirname "$0")/game.py" /app/game.py
+cp "$(dirname "$0")/game.s" /app/game.s

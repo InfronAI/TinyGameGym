@@ -1,0 +1,134 @@
+[
+  {
+    "name": "leftovers",
+    "input": {
+      "stock": {
+        "ore": 5,
+        "wood": 6
+      },
+      "recipes": {
+        "axle": {
+          "yield": 2,
+          "ingredients": {
+            "ore": 3
+          }
+        },
+        "wheel": {
+          "yield": 1,
+          "ingredients": {
+            "axle": 2,
+            "wood": 1
+          }
+        },
+        "cart": {
+          "yield": 1,
+          "ingredients": {
+            "wheel": 2,
+            "wood": 2
+          }
+        },
+        "stool": {
+          "yield": 2,
+          "ingredients": {
+            "wood": 1
+          }
+        }
+      },
+      "orders": [
+        {
+          "item": "axle",
+          "count": 1
+        },
+        {
+          "item": "axle",
+          "count": 1
+        },
+        {
+          "item": "stool",
+          "count": 1
+        }
+      ]
+    },
+    "expected": {
+      "stock": {
+        "ore": 2,
+        "wood": 5,
+        "stool": 1
+      },
+      "orders": [
+        {
+          "ok": true,
+          "batches": {
+            "axle": 1
+          }
+        },
+        {
+          "ok": true,
+          "batches": {}
+        },
+        {
+          "ok": true,
+          "batches": {
+            "stool": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "chain",
+    "input": {
+      "stock": {
+        "ore": 6,
+        "wood": 4
+      },
+      "recipes": {
+        "axle": {
+          "yield": 2,
+          "ingredients": {
+            "ore": 3
+          }
+        },
+        "wheel": {
+          "yield": 1,
+          "ingredients": {
+            "axle": 2,
+            "wood": 1
+          }
+        },
+        "cart": {
+          "yield": 1,
+          "ingredients": {
+            "wheel": 2,
+            "wood": 2
+          }
+        },
+        "stool": {
+          "yield": 2,
+          "ingredients": {
+            "wood": 1
+          }
+        }
+      },
+      "orders": [
+        {
+          "item": "cart",
+          "count": 1
+        }
+      ]
+    },
+    "expected": {
+      "stock": {},
+      "orders": [
+        {
+          "ok": true,
+          "batches": {
+            "axle": 2,
+            "wheel": 2,
+            "cart": 1
+          }
+        }
+      ]
+    }
+  }
+]

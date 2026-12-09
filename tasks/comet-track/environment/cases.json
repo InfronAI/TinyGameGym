@@ -1,0 +1,78 @@
+[
+  {
+    "name": "fast-tunneling",
+    "input": {
+      "position": 2,
+      "velocity": 25,
+      "commands": [
+        0,
+        0
+      ],
+      "walls": [
+        0,
+        10
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 7,
+          "velocity": 25,
+          "hits": [
+            10,
+            0
+          ]
+        },
+        {
+          "position": 8,
+          "velocity": -25,
+          "hits": [
+            10,
+            0,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "exact-end",
+    "input": {
+      "position": 1,
+      "velocity": 4,
+      "commands": [
+        0,
+        0,
+        0
+      ],
+      "walls": [
+        0,
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 5,
+          "velocity": -4,
+          "hits": [
+            5
+          ]
+        },
+        {
+          "position": 1,
+          "velocity": -4,
+          "hits": []
+        },
+        {
+          "position": 3,
+          "velocity": 4,
+          "hits": [
+            0
+          ]
+        }
+      ]
+    }
+  }
+]

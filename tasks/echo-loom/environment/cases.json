@@ -1,0 +1,40 @@
+[
+  {
+    "name": "offset-voice",
+    "input": {
+      "samples": 9,
+      "voices": [
+        {
+          "start": 2,
+          "length": 5,
+          "period": 4,
+          "wave": "pulse",
+          "gain": 200
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "AAAAAMgAyAA4/zj/yAAAAAAA",
+      "peak": 200
+    }
+  },
+  {
+    "name": "triangle-sign",
+    "input": {
+      "samples": 8,
+      "voices": [
+        {
+          "start": 0,
+          "length": 8,
+          "period": 8,
+          "wave": "triangle",
+          "gain": 900
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "fPw+/gAAwgGEA8IBAAA+/g==",
+      "peak": 900
+    }
+  }
+]

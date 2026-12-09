@@ -1,0 +1,120 @@
+[
+  {
+    "name": "sorted-rounds",
+    "input": {
+      "nodes": [
+        "well",
+        "fig",
+        "oak"
+      ],
+      "edges": [
+        {
+          "from": "well",
+          "to": "oak",
+          "capacity": 4
+        },
+        {
+          "from": "well",
+          "to": "fig",
+          "capacity": 4
+        }
+      ],
+      "pulses": [
+        {
+          "well": 5
+        }
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {
+            "fig": 3,
+            "oak": 2
+          },
+          "spill": {},
+          "flows": [
+            {
+              "from": "well",
+              "to": "fig",
+              "units": 3
+            },
+            {
+              "from": "well",
+              "to": "oak",
+              "units": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "cap-and-spill",
+    "input": {
+      "nodes": [
+        "s",
+        "a",
+        "b"
+      ],
+      "edges": [
+        {
+          "from": "s",
+          "to": "a",
+          "capacity": 1
+        },
+        {
+          "from": "s",
+          "to": "b",
+          "capacity": 2
+        }
+      ],
+      "pulses": [
+        {
+          "s": 7
+        },
+        {
+          "s": 1
+        }
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {
+            "a": 1,
+            "b": 2
+          },
+          "spill": {
+            "s": 4
+          },
+          "flows": [
+            {
+              "from": "s",
+              "to": "a",
+              "units": 1
+            },
+            {
+              "from": "s",
+              "to": "b",
+              "units": 2
+            }
+          ]
+        },
+        {
+          "basins": {
+            "a": 1
+          },
+          "spill": {},
+          "flows": [
+            {
+              "from": "s",
+              "to": "a",
+              "units": 1
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

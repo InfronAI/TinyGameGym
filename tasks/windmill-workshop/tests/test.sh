@@ -1,3 +1,3 @@
 #!/bin/sh
 set -eu
-exec python3 /tests/check.py
+exec node --no-warnings /opt/tinygamegym/runner.mjs grade

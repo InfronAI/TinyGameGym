@@ -1,20 +1,21 @@
 schema_version = "1.3"
-artifacts = ["/app/game.py"]
+artifacts = ["/app/game.s"]
 
 [task]
 name = "tinygamegym/mosaic-ferry"
-description = "Validate rotations and score a growing edge-matching mosaic on a bounded deck."
-keywords = ["python", "tilemap", "board-game", "scoring"]
+description = "Shrink the WebAssembly program that powers this task. Validate rotations and score a growing edge-matching mosaic on a bounded deck."
+keywords = ["webassembly", "assembly", "optimization", "tilemap", "board-game", "scoring"]
 
 [metadata]
 difficulty = "medium"
 category = "programming"
 
 [agent]
-timeout_sec = 1800.0
+user = "agent"
+timeout_sec = 3600.0
 
 [environment]
-build_timeout_sec = 300.0
+build_timeout_sec = 600.0
 cpus = 1
 memory_mb = 1024
 storage_mb = 2048
@@ -24,7 +25,7 @@ timeout_sec = 120.0
 environment_mode = "separate"
 
 [verifier.environment]
-build_timeout_sec = 300.0
+build_timeout_sec = 600.0
 cpus = 1
 memory_mb = 1024
 storage_mb = 2048

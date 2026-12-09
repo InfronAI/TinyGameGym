@@ -1,25 +1,25 @@
-# 安全策略
+# Security Policy
 
-## 报告漏洞
+## Reporting a Vulnerability
 
-请通过本仓库 GitHub 页面 **Security → Report a vulnerability** 私密提交安全问题，不要开公开 Issue。
+Please report security issues privately via this repository's GitHub page under **Security -> Report a vulnerability**; do not open a public issue.
 
-请在报告中尽量包含：
+Please include as much of the following as you can:
 
-- 受影响的文件或组件
-- 复现步骤或最小复现
-- 影响评估（例如：沙箱逃逸、任意代码执行、验证器绕过）
+- The affected file or component
+- Reproduction steps or a minimal reproduction
+- An impact assessment (for example: sandbox escape, arbitrary code execution, verifier bypass)
 
-我们会在收到报告后尽快确认并跟进。
+We will acknowledge the report as soon as possible and follow up.
 
-## 范围
+## Scope
 
-本仓库包含 Harbor 优化任务与本地 Web UI。安全相关的重点包括：
+This repository contains Harbor optimization tasks and a local Web UI. Security-relevant areas include:
 
-- **验证器绕过**：候选卡带绕过行为等价性检查而获得不应得的奖励
-- **沙箱逃逸**：评测容器（`network_mode`、只读挂载、UID 65534 隔离）被突破
-- **Web UI**：本地 `server.mjs` 与 Docker 沙箱试玩路径的输入处理
+- **Verifier bypass**: a candidate cartridge obtaining an undeserved reward by evading the behavior-equivalence checks
+- **Sandbox escape**: breaking out of the evaluation container (`network_mode`, read-only mounts, UID 65534 isolation)
+- **Web UI**: input handling in the local `server.mjs` and the Docker-sandboxed play path
 
-## 支持版本
+## Supported Versions
 
-项目处于 `0.x` 阶段，安全修复仅针对 `main` 分支的最新状态。
+The project is in the `0.x` stage; security fixes target only the latest state of the `main` branch.

@@ -1,58 +1,58 @@
-# 贡献指南
+# Contributing Guide
 
-感谢参与 TinyGameGym。本项目是一组相互独立的 Harbor 优化任务，每个任务在 `tasks/<id>/` 下自包含。
+Thanks for contributing to TinyGameGym. This project is a set of independent Harbor optimization tasks, each self-contained under `tasks/<id>/`.
 
-## 开发环境
+## Development environment
 
-- Node.js 22 或更高版本（见 `.nvmrc` / `package.json` 的 `engines`）
-- Docker（构建与调试评测容器）
-- 本地评分回归需要 [WASI SDK 25.0](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-25)
+- Node.js 22 or newer (see `.nvmrc` / `engines` in `package.json`)
+- Docker (to build and debug the evaluation containers)
+- [WASI SDK 25.0](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-25) for the local scoring regression
 
 ```bash
 npm ci
-npm test        # 需要 WASI SDK，见下方 WASI_SDK_PATH
+npm test        # requires WASI SDK, see WASI_SDK_PATH below
 ```
 
-`npm test` 会编译 WASM-4 卡带并跑通 Breakout 验证器回归。可通过环境变量指向本机 SDK：
+`npm test` compiles the WASM-4 cartridge and runs the Breakout verifier regression. Point it at a local SDK with an environment variable:
 
 ```bash
 WASI_SDK_PATH=/path/to/wasi-sdk-25.0 npm test
 ```
 
-若 SDK 解压到 `.tools/wasi-sdk-25.0-<arch>-<platform>/`（macOS 为 `macos`，Linux 为 `linux`），测试会自动识别，无需设置环境变量。
+If the SDK is unpacked to `.tools/wasi-sdk-25.0-<arch>-<platform>/` (`macos` on macOS, `linux` on Linux), the tests detect it automatically and no environment variable is needed.
 
-## 目录约定
+## Directory conventions
 
-在 `tasks/<id>/` 中提供：
+Provide under `tasks/<id>/`:
 
-- `task.toml` —— Harbor 任务配置（`schema_version`、`artifacts`、超时等）
-- `instruction.md` —— 提交给 Agent 的任务说明
-- `environment/Dockerfile` —— Agent 运行环境
-- `tests/Dockerfile` + `tests/test.sh` —— 独立验证容器
-- `solution/solve.sh` —— 可由 Oracle 运行的参考解
+- `task.toml` -- Harbor task configuration (`schema_version`, `artifacts`, timeouts, etc.)
+- `instruction.md` -- the task description handed to the agent
+- `environment/Dockerfile` -- the agent runtime environment
+- `tests/Dockerfile` + `tests/test.sh` -- the separate verifier container
+- `solution/solve.sh` -- a reference solution the Oracle can run
 
-验证器需将结果写入 `/logs/verifier/reward.txt` 或 `/logs/verifier/reward.json`（两者 Harbor 均支持，json 优先）。
+The verifier must write its result to `/logs/verifier/reward.txt` or `/logs/verifier/reward.json` (Harbor accepts both, json takes priority).
 
-Breakout 的测评源码在 `tasks/breakout/src/`，修改后需同步构建产物：
+The Breakout evaluation source lives in `tasks/breakout/src/`; after editing, sync the build artifacts:
 
 ```bash
 npm run harbor:sync
-npm run harbor:sync -- --check   # 校验已同步
+npm run harbor:sync -- --check   # verify the artifacts are in sync
 ```
 
-## 提交前检查
+## Pre-submission checks
 
-- `npm test` 通过
-- `npm run harbor:sync -- --check` 通过（若改动了 `tasks/breakout/src/`）
-- 新增任务时，其参考解能被对应评测器判为满分
-- 保持既有编码风格（见 `.editorconfig`）
+- `npm test` passes
+- `npm run harbor:sync -- --check` passes (when `tasks/breakout/src/` changed)
+- A new task's reference solution is scored full marks by its evaluator
+- Keep the existing code style (see `.editorconfig`)
 
 ## Pull Request
 
-- 从 `main` 拉出特性分支，保持改动聚焦
-- 在 PR 描述中说明动机、影响范围与验证方式
-- 请勿提交 `.tools/`、`jobs/`、`node_modules/` 等生成产物
+- Branch off `main` and keep changes focused
+- Explain the motivation, scope and how you verified the change in the PR description
+- Do not commit generated artifacts such as `.tools/`, `jobs/` or `node_modules/`
 
-## 许可证
+## License
 
-提交代码即表示同意以本项目的 [MIT 许可证](LICENSE) 授权。
+By submitting code you agree to license it under this project's [MIT License](LICENSE).

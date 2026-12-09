@@ -1,0 +1,73 @@
+[
+  {
+    "name": "words-and-time",
+    "input": {
+      "width": 8,
+      "lines": 1,
+      "cues": [
+        {
+          "id": "a",
+          "start": 100,
+          "end": 301,
+          "text": "fog burns away"
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 100,
+          "end": 167,
+          "lines": [
+            "fog"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 167,
+          "end": 234,
+          "lines": [
+            "burns"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 234,
+          "end": 301,
+          "lines": [
+            "away"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "accent-and-cjk",
+    "input": {
+      "width": 5,
+      "lines": 2,
+      "cues": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 600,
+          "text": "étoile 星é"
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 600,
+          "lines": [
+            "étoil",
+            "e 星é"
+          ]
+        }
+      ]
+    }
+  }
+]

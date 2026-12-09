@@ -1,53 +1,53 @@
-name: Bug 报告
-description: 报告一个可复现的问题
+name: Bug report
+description: Report a reproducible problem
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        感谢反馈。请尽量提供可复现的信息；安全相关问题请改用 Security 私密报告渠道。
+        Thanks for the report. Please provide as much reproducible detail as you can; for security-related issues use the private Security reporting channel instead.
   - type: textarea
     id: what-happened
     attributes:
-      label: 问题描述
-      description: 发生了什么？期望的行为是什么？
+      label: What happened
+      description: What happened? What behavior did you expect?
     validations:
       required: true
   - type: textarea
     id: repro
     attributes:
-      label: 复现步骤
-      description: 具体命令、输入或提交的卡带/代码。
+      label: Reproduction steps
+      description: The exact commands, inputs or submitted cartridge/code.
       placeholder: |
-        1. 运行 `npm test`
-        2. 观察到 ...
+        1. Run `npm test`
+        2. Observe ...
     validations:
       required: true
   - type: dropdown
     id: component
     attributes:
-      label: 受影响组件
+      label: Affected component
       options:
-        - Breakout 验证器 / 测评源码
-        - 姊妹任务（JSON in/out）
+        - Breakout verifier / evaluation source
+        - Sibling tasks (JSON in/out)
         - Web UI
-        - 文档 / 构建
-        - 其他
+        - Docs / build
+        - Other
     validations:
       required: true
   - type: input
     id: environment
     attributes:
-      label: 环境
-      description: 操作系统、Node 版本、Docker 版本、WASI SDK 版本等。
+      label: Environment
+      description: OS, Node version, Docker version, WASI SDK version, etc.
     validations:
       required: false
   - type: textarea
     id: logs
     attributes:
-      label: 日志 / 输出
-      description: 粘贴相关日志或错误输出（会自动渲染为代码块）。
+      label: Logs / output
+      description: Paste relevant logs or error output (rendered as a code block automatically).
       render: shell
     validations:
       required: false

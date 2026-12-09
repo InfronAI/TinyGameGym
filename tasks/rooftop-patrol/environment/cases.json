@@ -1,0 +1,181 @@
+[
+  {
+    "name": "reward-versus-history",
+    "input": {
+      "grid": [
+        "131",
+        "212"
+      ],
+      "guards": [
+        {
+          "id": "ivy",
+          "x": 1,
+          "y": 1,
+          "energy": 3,
+          "capacity": 3
+        }
+      ],
+      "turns": 6,
+      "penalty": 2
+    },
+    "expected": {
+      "turns": [
+        [
+          {
+            "id": "ivy",
+            "x": 1,
+            "y": 0,
+            "energy": 2
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 1,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 1,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 0,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 0,
+            "energy": 1
+          }
+        ]
+      ],
+      "visits": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "name": "occupied-later-agent",
+    "input": {
+      "grid": [
+        "91234"
+      ],
+      "guards": [
+        {
+          "id": "z",
+          "x": 1,
+          "y": 0,
+          "energy": 2,
+          "capacity": 3
+        },
+        {
+          "id": "a",
+          "x": 2,
+          "y": 0,
+          "energy": 2,
+          "capacity": 3
+        }
+      ],
+      "turns": 4,
+      "penalty": 1
+    },
+    "expected": {
+      "turns": [
+        [
+          {
+            "id": "a",
+            "x": 3,
+            "y": 0,
+            "energy": 1
+          },
+          {
+            "id": "z",
+            "x": 0,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 4,
+            "y": 0,
+            "energy": 0
+          },
+          {
+            "id": "z",
+            "x": 1,
+            "y": 0,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 4,
+            "y": 0,
+            "energy": 1
+          },
+          {
+            "id": "z",
+            "x": 1,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 3,
+            "y": 0,
+            "energy": 0
+          },
+          {
+            "id": "z",
+            "x": 0,
+            "y": 0,
+            "energy": 0
+          }
+        ]
+      ],
+      "visits": [
+        [
+          2,
+          2,
+          1,
+          2,
+          1
+        ]
+      ]
+    }
+  }
+]

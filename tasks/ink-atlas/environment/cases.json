@@ -1,0 +1,74 @@
+[
+  {
+    "name": "rotate-to-fit",
+    "input": {
+      "width": 4,
+      "height": 3,
+      "padding": 0,
+      "sprites": [
+        {
+          "id": "petal",
+          "w": 2,
+          "h": 4,
+          "rotate": true
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "petal",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "rotated": true
+        }
+      ],
+      "omitted": []
+    }
+  },
+  {
+    "name": "padding-all-sides",
+    "input": {
+      "width": 8,
+      "height": 5,
+      "padding": 1,
+      "sprites": [
+        {
+          "id": "stone",
+          "w": 2,
+          "h": 2,
+          "rotate": false
+        },
+        {
+          "id": "fern",
+          "w": 2,
+          "h": 2,
+          "rotate": false
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "fern",
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "rotated": false
+        },
+        {
+          "id": "stone",
+          "x": 5,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "rotated": false
+        }
+      ],
+      "omitted": []
+    }
+  }
+]
