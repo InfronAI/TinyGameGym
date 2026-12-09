@@ -1,0 +1,25 @@
+{
+  "stock": {
+    "ore": 2,
+    "wood": 5,
+    "stool": 1
+  },
+  "orders": [
+    {
+      "ok": true,
+      "batches": {
+        "axle": 1
+      }
+    },
+    {
+      "ok": true,
+      "batches": {}
+    },
+    {
+      "ok": true,
+      "batches": {
+        "stool": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "playerHp": 8,
+  "enemyHp": 0,
+  "charge": 0,
+  "hand": [
+    "g"
+  ],
+  "deck": [],
+  "discard": [
+    "c",
+    "p"
+  ],
+  "played": [
+    [
+      "c",
+      "p"
+    ]
+  ]
+}

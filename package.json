@@ -1,0 +1,37 @@
+{
+  "name": "tinygamegym",
+  "version": "0.1.0",
+  "description": "A suite of standalone Harbor optimization tasks built around tiny WASM-4 and JSON in/out games.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "InfronAI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/InfronAI/TinyGameGym.git"
+  },
+  "homepage": "https://github.com/InfronAI/TinyGameGym#readme",
+  "bugs": {
+    "url": "https://github.com/InfronAI/TinyGameGym/issues"
+  },
+  "keywords": [
+    "harbor",
+    "benchmark",
+    "wasm4",
+    "webassembly",
+    "game-ai",
+    "code-golf",
+    "evaluation"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "harbor:sync": "node tasks/breakout/src/sync.mjs",
+    "test": "node --test test/*.test.mjs",
+    "webui": "node webui/server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

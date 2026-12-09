@@ -1,0 +1,599 @@
+[
+  {
+    "name": "reward-versus-history",
+    "input": {
+      "grid": [
+        "131",
+        "212"
+      ],
+      "guards": [
+        {
+          "id": "ivy",
+          "x": 1,
+          "y": 1,
+          "energy": 3,
+          "capacity": 3
+        }
+      ],
+      "turns": 6,
+      "penalty": 2
+    },
+    "expected": {
+      "turns": [
+        [
+          {
+            "id": "ivy",
+            "x": 1,
+            "y": 0,
+            "energy": 2
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 1,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 1,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 0,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "ivy",
+            "x": 0,
+            "y": 0,
+            "energy": 1
+          }
+        ]
+      ],
+      "visits": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "name": "occupied-later-agent",
+    "input": {
+      "grid": [
+        "91234"
+      ],
+      "guards": [
+        {
+          "id": "z",
+          "x": 1,
+          "y": 0,
+          "energy": 2,
+          "capacity": 3
+        },
+        {
+          "id": "a",
+          "x": 2,
+          "y": 0,
+          "energy": 2,
+          "capacity": 3
+        }
+      ],
+      "turns": 4,
+      "penalty": 1
+    },
+    "expected": {
+      "turns": [
+        [
+          {
+            "id": "a",
+            "x": 3,
+            "y": 0,
+            "energy": 1
+          },
+          {
+            "id": "z",
+            "x": 0,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 4,
+            "y": 0,
+            "energy": 0
+          },
+          {
+            "id": "z",
+            "x": 1,
+            "y": 0,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 4,
+            "y": 0,
+            "energy": 1
+          },
+          {
+            "id": "z",
+            "x": 1,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 3,
+            "y": 0,
+            "energy": 0
+          },
+          {
+            "id": "z",
+            "x": 0,
+            "y": 0,
+            "energy": 0
+          }
+        ]
+      ],
+      "visits": [
+        [
+          2,
+          2,
+          1,
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "vacated-earlier-agent",
+    "input": {
+      "grid": [
+        "1234"
+      ],
+      "guards": [
+        {
+          "id": "a",
+          "x": 1,
+          "y": 0,
+          "energy": 2,
+          "capacity": 2
+        },
+        {
+          "id": "b",
+          "x": 0,
+          "y": 0,
+          "energy": 2,
+          "capacity": 2
+        }
+      ],
+      "turns": 3,
+      "penalty": 1
+    },
+    "expected": {
+      "turns": [
+        [
+          {
+            "id": "a",
+            "x": 2,
+            "y": 0,
+            "energy": 1
+          },
+          {
+            "id": "b",
+            "x": 1,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 3,
+            "y": 0,
+            "energy": 0
+          },
+          {
+            "id": "b",
+            "x": 2,
+            "y": 0,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 3,
+            "y": 0,
+            "energy": 1
+          },
+          {
+            "id": "b",
+            "x": 2,
+            "y": 0,
+            "energy": 1
+          }
+        ]
+      ],
+      "visits": [
+        [
+          1,
+          2,
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "energy-rest",
+    "input": {
+      "grid": [
+        "012"
+      ],
+      "guards": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 0,
+          "energy": 0,
+          "capacity": 1
+        }
+      ],
+      "turns": 5,
+      "penalty": 3
+    },
+    "expected": {
+      "turns": [
+        [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 0,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 2,
+            "y": 0,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 2,
+            "y": 0,
+            "energy": 1
+          }
+        ]
+      ],
+      "visits": [
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "negative-score-still-moves",
+    "input": {
+      "grid": [
+        "00"
+      ],
+      "guards": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 0,
+          "energy": 4,
+          "capacity": 4
+        }
+      ],
+      "turns": 5,
+      "penalty": 3
+    },
+    "expected": {
+      "turns": [
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 0,
+            "energy": 3
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "energy": 2
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "energy": 1
+          }
+        ]
+      ],
+      "visits": [
+        [
+          3,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "name": "sealed",
+    "input": {
+      "grid": [
+        ".#.",
+        "#0#",
+        ".#."
+      ],
+      "guards": [
+        {
+          "id": "a",
+          "x": 1,
+          "y": 1,
+          "energy": 1,
+          "capacity": 4
+        }
+      ],
+      "turns": 5,
+      "penalty": 8
+    },
+    "expected": {
+      "turns": [
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 1,
+            "energy": 2
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 1,
+            "energy": 3
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 1,
+            "energy": 4
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 1,
+            "energy": 4
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 1,
+            "energy": 4
+          }
+        ]
+      ],
+      "visits": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "name": "coordinate-tie",
+    "input": {
+      "grid": [
+        "222",
+        "202",
+        "222"
+      ],
+      "guards": [
+        {
+          "id": "a",
+          "x": 1,
+          "y": 1,
+          "energy": 1,
+          "capacity": 1
+        }
+      ],
+      "turns": 3,
+      "penalty": 0
+    },
+    "expected": {
+      "turns": [
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 0,
+            "energy": 0
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 1,
+            "y": 0,
+            "energy": 1
+          }
+        ],
+        [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "energy": 0
+          }
+        ]
+      ],
+      "visits": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "name": "empty",
+    "input": {
+      "grid": [
+        "01"
+      ],
+      "guards": [],
+      "turns": 3,
+      "penalty": 0
+    },
+    "expected": {
+      "turns": [
+        [],
+        [],
+        []
+      ],
+      "visits": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "name": "zero-turns",
+    "input": {
+      "grid": [
+        "1"
+      ],
+      "guards": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 0,
+          "energy": 1,
+          "capacity": 2
+        }
+      ],
+      "turns": 0,
+      "penalty": 1
+    },
+    "expected": {
+      "turns": [],
+      "visits": [
+        [
+          1
+        ]
+      ]
+    }
+  }
+]

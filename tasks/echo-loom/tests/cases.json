@@ -1,0 +1,226 @@
+[
+  {
+    "name": "offset-voice",
+    "input": {
+      "samples": 9,
+      "voices": [
+        {
+          "start": 2,
+          "length": 5,
+          "period": 4,
+          "wave": "pulse",
+          "gain": 200
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "AAAAAMgAyAA4/zj/yAAAAAAA",
+      "peak": 200
+    }
+  },
+  {
+    "name": "triangle-sign",
+    "input": {
+      "samples": 8,
+      "voices": [
+        {
+          "start": 0,
+          "length": 8,
+          "period": 8,
+          "wave": "triangle",
+          "gain": 900
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "fPw+/gAAwgGEA8IBAAA+/g==",
+      "peak": 900
+    }
+  },
+  {
+    "name": "odd-period",
+    "input": {
+      "samples": 11,
+      "voices": [
+        {
+          "start": 0,
+          "length": 11,
+          "period": 5,
+          "wave": "triangle",
+          "gain": 1000
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "qP3IAOgDyACo/aj9yADoA8gAqP2o/Q==",
+      "peak": 1000
+    }
+  },
+  {
+    "name": "saturating-mix",
+    "input": {
+      "samples": 8,
+      "voices": [
+        {
+          "start": 0,
+          "length": 8,
+          "period": 4,
+          "wave": "pulse",
+          "gain": 30000
+        },
+        {
+          "start": 0,
+          "length": 8,
+          "period": 4,
+          "wave": "pulse",
+          "gain": 30000
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "/3//fwCAAID/f/9/AIAAgA==",
+      "peak": 32768
+    }
+  },
+  {
+    "name": "sum-before-saturating",
+    "input": {
+      "samples": 6,
+      "voices": [
+        {
+          "start": 0,
+          "length": 6,
+          "period": 4,
+          "wave": "pulse",
+          "gain": 28000
+        },
+        {
+          "start": 0,
+          "length": 6,
+          "period": 4,
+          "wave": "pulse",
+          "gain": 28000
+        },
+        {
+          "start": 0,
+          "length": 6,
+          "period": 4,
+          "wave": "pulse",
+          "gain": -22000
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "/3//fwCAAID/f/9/",
+      "peak": 32768
+    }
+  },
+  {
+    "name": "voice-local-phase",
+    "input": {
+      "samples": 7,
+      "voices": [
+        {
+          "start": 0,
+          "length": 3,
+          "period": 4,
+          "wave": "pulse",
+          "gain": 10
+        },
+        {
+          "start": 2,
+          "length": 5,
+          "period": 4,
+          "wave": "pulse",
+          "gain": 70
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "CgAKADwARgC6/7r/RgA=",
+      "peak": 70
+    }
+  },
+  {
+    "name": "clipped-voice",
+    "input": {
+      "samples": 7,
+      "voices": [
+        {
+          "start": 5,
+          "length": 300,
+          "period": 5,
+          "wave": "pulse",
+          "gain": 2000
+        },
+        {
+          "start": 7,
+          "length": 10,
+          "period": 2,
+          "wave": "triangle",
+          "gain": 600
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "AAAAAAAAAAAAANAH0Ac=",
+      "peak": 2000
+    }
+  },
+  {
+    "name": "short-waves",
+    "input": {
+      "samples": 6,
+      "voices": [
+        {
+          "start": 0,
+          "length": 6,
+          "period": 2,
+          "wave": "triangle",
+          "gain": 1
+        },
+        {
+          "start": 1,
+          "length": 5,
+          "period": 3,
+          "wave": "triangle",
+          "gain": 7
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "/////wYA///9/wgA",
+      "peak": 8
+    }
+  },
+  {
+    "name": "silence",
+    "input": {
+      "samples": 3,
+      "voices": []
+    },
+    "expected": {
+      "pcm": "AAAAAAAA",
+      "peak": 0
+    }
+  },
+  {
+    "name": "empty",
+    "input": {
+      "samples": 0,
+      "voices": [
+        {
+          "start": 0,
+          "length": 2,
+          "period": 2,
+          "wave": "pulse",
+          "gain": 3
+        }
+      ]
+    },
+    "expected": {
+      "pcm": "",
+      "peak": 0
+    }
+  }
+]

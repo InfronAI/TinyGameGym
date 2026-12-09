@@ -1,0 +1,620 @@
+[
+  {
+    "name": "fast-tunneling",
+    "input": {
+      "position": 2,
+      "velocity": 25,
+      "commands": [
+        0,
+        0
+      ],
+      "walls": [
+        0,
+        10
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 7,
+          "velocity": 25,
+          "hits": [
+            10,
+            0
+          ]
+        },
+        {
+          "position": 8,
+          "velocity": -25,
+          "hits": [
+            10,
+            0,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "exact-end",
+    "input": {
+      "position": 1,
+      "velocity": 4,
+      "commands": [
+        0,
+        0,
+        0
+      ],
+      "walls": [
+        0,
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 5,
+          "velocity": -4,
+          "hits": [
+            5
+          ]
+        },
+        {
+          "position": 1,
+          "velocity": -4,
+          "hits": []
+        },
+        {
+          "position": 3,
+          "velocity": 4,
+          "hits": [
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "wall-start",
+    "input": {
+      "position": 0,
+      "velocity": -3,
+      "commands": [
+        0,
+        0
+      ],
+      "walls": [
+        0,
+        10
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 3,
+          "velocity": 3,
+          "hits": [
+            0
+          ]
+        },
+        {
+          "position": 6,
+          "velocity": 3,
+          "hits": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "between-interior-walls",
+    "input": {
+      "position": 8,
+      "velocity": -15,
+      "commands": [
+        0,
+        -2,
+        3
+      ],
+      "walls": [
+        0,
+        5,
+        12,
+        15
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 7,
+          "velocity": -15,
+          "hits": [
+            5,
+            12
+          ]
+        },
+        {
+          "position": 6,
+          "velocity": 17,
+          "hits": [
+            5,
+            12,
+            5
+          ]
+        },
+        {
+          "position": 12,
+          "velocity": -20,
+          "hits": [
+            12,
+            5,
+            12
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "at-partition",
+    "input": {
+      "position": 5,
+      "velocity": 0,
+      "commands": [
+        2,
+        -5,
+        0
+      ],
+      "walls": [
+        0,
+        5,
+        11
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 7,
+          "velocity": 2,
+          "hits": []
+        },
+        {
+          "position": 6,
+          "velocity": 3,
+          "hits": [
+            5
+          ]
+        },
+        {
+          "position": 9,
+          "velocity": 3,
+          "hits": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "rest",
+    "input": {
+      "position": 4,
+      "velocity": 0,
+      "commands": [
+        0,
+        0
+      ],
+      "walls": [
+        0,
+        10
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 4,
+          "velocity": 0,
+          "hits": []
+        },
+        {
+          "position": 4,
+          "velocity": 0,
+          "hits": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "no-commands",
+    "input": {
+      "position": 5,
+      "velocity": 7,
+      "commands": [],
+      "walls": [
+        0,
+        10
+      ]
+    },
+    "expected": {
+      "ticks": []
+    }
+  },
+  {
+    "name": "one-unit-segment",
+    "input": {
+      "position": 1,
+      "velocity": 150,
+      "commands": [
+        0,
+        0
+      ],
+      "walls": [
+        0,
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 1,
+          "velocity": 150,
+          "hits": [
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "position": 1,
+          "velocity": 150,
+          "hits": [
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "left-edge-no-impact",
+    "input": {
+      "position": 3,
+      "velocity": -1,
+      "commands": [
+        1,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "walls": [
+        0,
+        4
+      ]
+    },
+    "expected": {
+      "ticks": [
+        {
+          "position": 3,
+          "velocity": 0,
+          "hits": []
+        },
+        {
+          "position": 2,
+          "velocity": -1,
+          "hits": []
+        },
+        {
+          "position": 1,
+          "velocity": -1,
+          "hits": []
+        },
+        {
+          "position": 0,
+          "velocity": 1,
+          "hits": [
+            0
+          ]
+        },
+        {
+          "position": 1,
+          "velocity": 1,
+          "hits": []
+        }
+      ]
+    }
+  }
+]

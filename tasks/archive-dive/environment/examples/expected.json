@@ -1,0 +1,48 @@
+{
+  "scene": "vault",
+  "inventory": {
+    "wax": 1
+  },
+  "history": [
+    {
+      "choice": "enter",
+      "status": "missing",
+      "scene": "dock"
+    },
+    {
+      "choice": "dig",
+      "status": "ok",
+      "scene": "dock"
+    },
+    {
+      "choice": "enter",
+      "status": "ok",
+      "scene": "vault"
+    },
+    {
+      "choice": "seal",
+      "status": "ok",
+      "scene": "dock"
+    },
+    {
+      "choice": "enter",
+      "status": "ok",
+      "scene": "vault"
+    },
+    {
+      "choice": "open",
+      "status": "ok",
+      "scene": "loft"
+    },
+    {
+      "choice": "open",
+      "status": "ok",
+      "scene": "dock"
+    },
+    {
+      "choice": "enter",
+      "status": "ok",
+      "scene": "vault"
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+[
+  {
+    "name": "rotate-to-fit",
+    "input": {
+      "width": 4,
+      "height": 3,
+      "padding": 0,
+      "sprites": [
+        {
+          "id": "petal",
+          "w": 2,
+          "h": 4,
+          "rotate": true
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "petal",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "rotated": true
+        }
+      ],
+      "omitted": []
+    }
+  },
+  {
+    "name": "padding-all-sides",
+    "input": {
+      "width": 8,
+      "height": 5,
+      "padding": 1,
+      "sprites": [
+        {
+          "id": "stone",
+          "w": 2,
+          "h": 2,
+          "rotate": false
+        },
+        {
+          "id": "fern",
+          "w": 2,
+          "h": 2,
+          "rotate": false
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "fern",
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "rotated": false
+        },
+        {
+          "id": "stone",
+          "x": 5,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "rotated": false
+        }
+      ],
+      "omitted": []
+    }
+  },
+  {
+    "name": "orientation-tie",
+    "input": {
+      "width": 5,
+      "height": 5,
+      "padding": 0,
+      "sprites": [
+        {
+          "id": "stone",
+          "w": 2,
+          "h": 4,
+          "rotate": true
+        },
+        {
+          "id": "fern",
+          "w": 2,
+          "h": 1,
+          "rotate": false
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "stone",
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 4,
+          "rotated": false
+        },
+        {
+          "id": "fern",
+          "x": 2,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "rotated": false
+        }
+      ],
+      "omitted": []
+    }
+  },
+  {
+    "name": "share-no-padding",
+    "input": {
+      "width": 3,
+      "height": 3,
+      "padding": 0,
+      "sprites": [
+        {
+          "id": "a",
+          "w": 2,
+          "h": 2,
+          "rotate": false
+        },
+        {
+          "id": "b",
+          "w": 1,
+          "h": 3,
+          "rotate": false
+        },
+        {
+          "id": "c",
+          "w": 2,
+          "h": 1,
+          "rotate": false
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "rotated": false
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "rotated": false
+        },
+        {
+          "id": "c",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 1,
+          "rotated": false
+        }
+      ],
+      "omitted": []
+    }
+  },
+  {
+    "name": "sorted-by-area",
+    "input": {
+      "width": 3,
+      "height": 3,
+      "padding": 0,
+      "sprites": [
+        {
+          "id": "seed",
+          "w": 1,
+          "h": 1,
+          "rotate": false
+        },
+        {
+          "id": "cloud",
+          "w": 2,
+          "h": 3,
+          "rotate": false
+        },
+        {
+          "id": "dust",
+          "w": 1,
+          "h": 1,
+          "rotate": false
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "cloud",
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 3,
+          "rotated": false
+        },
+        {
+          "id": "dust",
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "rotated": false
+        },
+        {
+          "id": "seed",
+          "x": 2,
+          "y": 1,
+          "w": 1,
+          "h": 1,
+          "rotated": false
+        }
+      ],
+      "omitted": []
+    }
+  },
+  {
+    "name": "stable-id-tie",
+    "input": {
+      "width": 3,
+      "height": 3,
+      "padding": 0,
+      "sprites": [
+        {
+          "id": "z",
+          "w": 2,
+          "h": 2,
+          "rotate": false
+        },
+        {
+          "id": "a",
+          "w": 2,
+          "h": 2,
+          "rotate": false
+        },
+        {
+          "id": "f",
+          "w": 1,
+          "h": 1,
+          "rotate": false
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "rotated": false
+        },
+        {
+          "id": "f",
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "rotated": false
+        }
+      ],
+      "omitted": [
+        "z"
+      ]
+    }
+  },
+  {
+    "name": "failed-keeps-scanning",
+    "input": {
+      "width": 3,
+      "height": 2,
+      "padding": 0,
+      "sprites": [
+        {
+          "id": "out",
+          "w": 4,
+          "h": 4,
+          "rotate": true
+        },
+        {
+          "id": "ok",
+          "w": 2,
+          "h": 2,
+          "rotate": false
+        },
+        {
+          "id": "edge",
+          "w": 1,
+          "h": 2,
+          "rotate": false
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "ok",
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "rotated": false
+        },
+        {
+          "id": "edge",
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 2,
+          "rotated": false
+        }
+      ],
+      "omitted": [
+        "out"
+      ]
+    }
+  },
+  {
+    "name": "rectangular-gap",
+    "input": {
+      "width": 6,
+      "height": 5,
+      "padding": 0,
+      "sprites": [
+        {
+          "id": "a",
+          "w": 4,
+          "h": 4,
+          "rotate": false
+        },
+        {
+          "id": "b",
+          "w": 1,
+          "h": 5,
+          "rotate": true
+        },
+        {
+          "id": "c",
+          "w": 1,
+          "h": 3,
+          "rotate": true
+        },
+        {
+          "id": "d",
+          "w": 2,
+          "h": 1,
+          "rotate": false
+        }
+      ]
+    },
+    "expected": {
+      "placed": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 4,
+          "rotated": false
+        },
+        {
+          "id": "b",
+          "x": 4,
+          "y": 0,
+          "w": 1,
+          "h": 5,
+          "rotated": false
+        },
+        {
+          "id": "c",
+          "x": 5,
+          "y": 0,
+          "w": 1,
+          "h": 3,
+          "rotated": false
+        },
+        {
+          "id": "d",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "rotated": false
+        }
+      ],
+      "omitted": []
+    }
+  },
+  {
+    "name": "empty",
+    "input": {
+      "width": 2,
+      "height": 2,
+      "padding": 1,
+      "sprites": []
+    },
+    "expected": {
+      "placed": [],
+      "omitted": []
+    }
+  }
+]

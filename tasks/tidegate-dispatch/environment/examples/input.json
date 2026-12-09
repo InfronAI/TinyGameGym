@@ -1,0 +1,19 @@
+{
+  "period": 10,
+  "open": 5,
+  "horizon": 22,
+  "vehicles": [
+    {
+      "id": "late",
+      "arrival": 4,
+      "priority": 8,
+      "load": 3
+    },
+    {
+      "id": "small",
+      "arrival": 4,
+      "priority": 0,
+      "load": 1
+    }
+  ]
+}

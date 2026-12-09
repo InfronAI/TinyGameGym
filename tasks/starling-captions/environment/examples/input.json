@@ -1,0 +1,12 @@
+{
+  "width": 8,
+  "lines": 1,
+  "cues": [
+    {
+      "id": "a",
+      "start": 100,
+      "end": 301,
+      "text": "fog burns away"
+    }
+  ]
+}

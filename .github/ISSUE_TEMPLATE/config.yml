@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题
+    url: https://github.com/InfronAI/TinyGameGym/security/advisories/new
+    about: 请通过私密渠道报告安全漏洞，不要开公开 Issue。
+  - name: 使用问题与讨论
+    url: https://github.com/InfronAI/TinyGameGym/discussions
+    about: 关于使用方法、任务设计的提问与讨论。

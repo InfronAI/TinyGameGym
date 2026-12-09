@@ -1,0 +1,28 @@
+{
+  "hits": [
+    [
+      1,
+      1,
+      "perfect"
+    ],
+    [
+      2,
+      0,
+      "perfect"
+    ],
+    [
+      0,
+      2,
+      "perfect"
+    ],
+    [
+      3,
+      3,
+      "good"
+    ]
+  ],
+  "misses": [],
+  "strays": [],
+  "score": 390,
+  "bestCombo": 4
+}

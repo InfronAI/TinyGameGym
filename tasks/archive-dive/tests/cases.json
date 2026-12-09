@@ -1,0 +1,981 @@
+[
+  {
+    "name": "consume-and-condition",
+    "input": {
+      "start": "dock",
+      "scenes": {
+        "dock": [
+          {
+            "key": "dig",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [
+              "wax",
+              "wax"
+            ],
+            "once": true
+          },
+          {
+            "key": "enter",
+            "to": "vault",
+            "needs": [
+              "wax"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "trade",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "wax",
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          }
+        ],
+        "vault": [
+          {
+            "key": "seal",
+            "to": "dock",
+            "needs": [
+              "wax",
+              "wax"
+            ],
+            "take": [
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          },
+          {
+            "key": "back",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "open",
+            "to": "loft",
+            "needs": [
+              "map"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "dig",
+            "to": "vault",
+            "needs": [],
+            "take": [],
+            "give": [
+              "thread"
+            ],
+            "once": true
+          }
+        ],
+        "loft": [
+          {
+            "key": "open",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "map"
+            ],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "exit",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          }
+        ]
+      },
+      "choices": [
+        "enter",
+        "dig",
+        "enter",
+        "seal",
+        "enter",
+        "open",
+        "open",
+        "enter"
+      ]
+    },
+    "expected": {
+      "scene": "vault",
+      "inventory": {
+        "wax": 1
+      },
+      "history": [
+        {
+          "choice": "enter",
+          "status": "missing",
+          "scene": "dock"
+        },
+        {
+          "choice": "dig",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "enter",
+          "status": "ok",
+          "scene": "vault"
+        },
+        {
+          "choice": "seal",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "enter",
+          "status": "ok",
+          "scene": "vault"
+        },
+        {
+          "choice": "open",
+          "status": "ok",
+          "scene": "loft"
+        },
+        {
+          "choice": "open",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "enter",
+          "status": "ok",
+          "scene": "vault"
+        }
+      ]
+    }
+  },
+  {
+    "name": "repeat-once-across-visits",
+    "input": {
+      "start": "dock",
+      "scenes": {
+        "dock": [
+          {
+            "key": "dig",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [
+              "wax",
+              "wax"
+            ],
+            "once": true
+          },
+          {
+            "key": "enter",
+            "to": "vault",
+            "needs": [
+              "wax"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "trade",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "wax",
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          }
+        ],
+        "vault": [
+          {
+            "key": "seal",
+            "to": "dock",
+            "needs": [
+              "wax",
+              "wax"
+            ],
+            "take": [
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          },
+          {
+            "key": "back",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "open",
+            "to": "loft",
+            "needs": [
+              "map"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "dig",
+            "to": "vault",
+            "needs": [],
+            "take": [],
+            "give": [
+              "thread"
+            ],
+            "once": true
+          }
+        ],
+        "loft": [
+          {
+            "key": "open",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "map"
+            ],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "exit",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          }
+        ]
+      },
+      "choices": [
+        "dig",
+        "enter",
+        "dig",
+        "dig",
+        "back",
+        "dig"
+      ]
+    },
+    "expected": {
+      "scene": "dock",
+      "inventory": {
+        "wax": 2,
+        "thread": 1
+      },
+      "history": [
+        {
+          "choice": "dig",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "enter",
+          "status": "ok",
+          "scene": "vault"
+        },
+        {
+          "choice": "dig",
+          "status": "ok",
+          "scene": "vault"
+        },
+        {
+          "choice": "dig",
+          "status": "used",
+          "scene": "vault"
+        },
+        {
+          "choice": "back",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "dig",
+          "status": "used",
+          "scene": "dock"
+        }
+      ]
+    }
+  },
+  {
+    "name": "duplicate-take",
+    "input": {
+      "start": "dock",
+      "scenes": {
+        "dock": [
+          {
+            "key": "dig",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [
+              "wax",
+              "wax"
+            ],
+            "once": true
+          },
+          {
+            "key": "enter",
+            "to": "vault",
+            "needs": [
+              "wax"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "trade",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "wax",
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          }
+        ],
+        "vault": [
+          {
+            "key": "seal",
+            "to": "dock",
+            "needs": [
+              "wax",
+              "wax"
+            ],
+            "take": [
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          },
+          {
+            "key": "back",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "open",
+            "to": "loft",
+            "needs": [
+              "map"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "dig",
+            "to": "vault",
+            "needs": [],
+            "take": [],
+            "give": [
+              "thread"
+            ],
+            "once": true
+          }
+        ],
+        "loft": [
+          {
+            "key": "open",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "map"
+            ],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "exit",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          }
+        ]
+      },
+      "choices": [
+        "dig",
+        "trade",
+        "trade"
+      ]
+    },
+    "expected": {
+      "scene": "dock",
+      "inventory": {
+        "map": 1
+      },
+      "history": [
+        {
+          "choice": "dig",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "trade",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "trade",
+          "status": "missing",
+          "scene": "dock"
+        }
+      ]
+    }
+  },
+  {
+    "name": "duplicate-requirement",
+    "input": {
+      "start": "dock",
+      "scenes": {
+        "dock": [
+          {
+            "key": "dig",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [
+              "wax",
+              "wax"
+            ],
+            "once": true
+          },
+          {
+            "key": "enter",
+            "to": "vault",
+            "needs": [
+              "wax"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "trade",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "wax",
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          }
+        ],
+        "vault": [
+          {
+            "key": "seal",
+            "to": "dock",
+            "needs": [
+              "wax",
+              "wax"
+            ],
+            "take": [
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          },
+          {
+            "key": "back",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "open",
+            "to": "loft",
+            "needs": [
+              "map"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "dig",
+            "to": "vault",
+            "needs": [],
+            "take": [],
+            "give": [
+              "thread"
+            ],
+            "once": true
+          }
+        ],
+        "loft": [
+          {
+            "key": "open",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "map"
+            ],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "exit",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          }
+        ]
+      },
+      "choices": [
+        "dig",
+        "enter",
+        "seal",
+        "enter",
+        "seal"
+      ]
+    },
+    "expected": {
+      "scene": "vault",
+      "inventory": {
+        "wax": 1,
+        "map": 1
+      },
+      "history": [
+        {
+          "choice": "dig",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "enter",
+          "status": "ok",
+          "scene": "vault"
+        },
+        {
+          "choice": "seal",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "enter",
+          "status": "ok",
+          "scene": "vault"
+        },
+        {
+          "choice": "seal",
+          "status": "missing",
+          "scene": "vault"
+        }
+      ]
+    }
+  },
+  {
+    "name": "unknown",
+    "input": {
+      "start": "dock",
+      "scenes": {
+        "dock": [
+          {
+            "key": "dig",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [
+              "wax",
+              "wax"
+            ],
+            "once": true
+          },
+          {
+            "key": "enter",
+            "to": "vault",
+            "needs": [
+              "wax"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "trade",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "wax",
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          }
+        ],
+        "vault": [
+          {
+            "key": "seal",
+            "to": "dock",
+            "needs": [
+              "wax",
+              "wax"
+            ],
+            "take": [
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          },
+          {
+            "key": "back",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "open",
+            "to": "loft",
+            "needs": [
+              "map"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "dig",
+            "to": "vault",
+            "needs": [],
+            "take": [],
+            "give": [
+              "thread"
+            ],
+            "once": true
+          }
+        ],
+        "loft": [
+          {
+            "key": "open",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "map"
+            ],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "exit",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          }
+        ]
+      },
+      "choices": [
+        "bad",
+        "bad"
+      ]
+    },
+    "expected": {
+      "scene": "dock",
+      "inventory": {},
+      "history": [
+        {
+          "choice": "bad",
+          "status": "unknown",
+          "scene": "dock"
+        },
+        {
+          "choice": "bad",
+          "status": "unknown",
+          "scene": "dock"
+        }
+      ]
+    }
+  },
+  {
+    "name": "no-choices",
+    "input": {
+      "start": "dock",
+      "scenes": {
+        "dock": [
+          {
+            "key": "dig",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [
+              "wax",
+              "wax"
+            ],
+            "once": true
+          },
+          {
+            "key": "enter",
+            "to": "vault",
+            "needs": [
+              "wax"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "trade",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "wax",
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          }
+        ],
+        "vault": [
+          {
+            "key": "seal",
+            "to": "dock",
+            "needs": [
+              "wax",
+              "wax"
+            ],
+            "take": [
+              "wax"
+            ],
+            "give": [
+              "map"
+            ],
+            "once": false
+          },
+          {
+            "key": "back",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "open",
+            "to": "loft",
+            "needs": [
+              "map"
+            ],
+            "take": [],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "dig",
+            "to": "vault",
+            "needs": [],
+            "take": [],
+            "give": [
+              "thread"
+            ],
+            "once": true
+          }
+        ],
+        "loft": [
+          {
+            "key": "open",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "map"
+            ],
+            "give": [],
+            "once": false
+          },
+          {
+            "key": "exit",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [],
+            "once": false
+          }
+        ]
+      },
+      "choices": []
+    },
+    "expected": {
+      "scene": "dock",
+      "inventory": {},
+      "history": []
+    }
+  },
+  {
+    "name": "failed-once-retried",
+    "input": {
+      "start": "dock",
+      "scenes": {
+        "dock": [
+          {
+            "key": "a",
+            "to": "dock",
+            "needs": [],
+            "take": [
+              "t"
+            ],
+            "give": [
+              "r"
+            ],
+            "once": true
+          },
+          {
+            "key": "b",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [
+              "t"
+            ],
+            "once": false
+          }
+        ]
+      },
+      "choices": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "scene": "dock",
+      "inventory": {
+        "t": 1,
+        "r": 1
+      },
+      "history": [
+        {
+          "choice": "a",
+          "status": "missing",
+          "scene": "dock"
+        },
+        {
+          "choice": "b",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "a",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "b",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "a",
+          "status": "used",
+          "scene": "dock"
+        }
+      ]
+    }
+  },
+  {
+    "name": "needs-and-take-overlap",
+    "input": {
+      "start": "dock",
+      "scenes": {
+        "dock": [
+          {
+            "key": "a",
+            "to": "dock",
+            "needs": [],
+            "take": [],
+            "give": [
+              "t"
+            ],
+            "once": false
+          },
+          {
+            "key": "b",
+            "to": "dock",
+            "needs": [
+              "t"
+            ],
+            "take": [
+              "t"
+            ],
+            "give": [],
+            "once": false
+          }
+        ]
+      },
+      "choices": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "scene": "dock",
+      "inventory": {},
+      "history": [
+        {
+          "choice": "a",
+          "status": "ok",
+          "scene": "dock"
+        },
+        {
+          "choice": "b",
+          "status": "ok",
+          "scene": "dock"
+        }
+      ]
+    }
+  }
+]

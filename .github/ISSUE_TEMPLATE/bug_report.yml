@@ -1,0 +1,53 @@
+name: Bug 报告
+description: 报告一个可复现的问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量提供可复现的信息；安全相关问题请改用 Security 私密报告渠道。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述
+      description: 发生了什么？期望的行为是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 具体命令、输入或提交的卡带/代码。
+      placeholder: |
+        1. 运行 `npm test`
+        2. 观察到 ...
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: 受影响组件
+      options:
+        - Breakout 验证器 / 测评源码
+        - 姊妹任务（JSON in/out）
+        - Web UI
+        - 文档 / 构建
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 操作系统、Node 版本、Docker 版本、WASI SDK 版本等。
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 输出
+      description: 粘贴相关日志或错误输出（会自动渲染为代码块）。
+      render: shell
+    validations:
+      required: false

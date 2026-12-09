@@ -1,0 +1,23 @@
+{
+  "pulses": [
+    {
+      "basins": {
+        "fig": 3,
+        "oak": 2
+      },
+      "spill": {},
+      "flows": [
+        {
+          "from": "well",
+          "to": "fig",
+          "units": 3
+        },
+        {
+          "from": "well",
+          "to": "oak",
+          "units": 2
+        }
+      ]
+    }
+  ]
+}

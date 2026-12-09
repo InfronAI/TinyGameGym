@@ -1,0 +1,24 @@
+{
+  "nodes": [
+    "well",
+    "fig",
+    "oak"
+  ],
+  "edges": [
+    {
+      "from": "well",
+      "to": "oak",
+      "capacity": 4
+    },
+    {
+      "from": "well",
+      "to": "fig",
+      "capacity": 4
+    }
+  ],
+  "pulses": [
+    {
+      "well": 5
+    }
+  ]
+}

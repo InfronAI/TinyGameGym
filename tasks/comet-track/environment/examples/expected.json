@@ -1,0 +1,21 @@
+{
+  "ticks": [
+    {
+      "position": 7,
+      "velocity": 25,
+      "hits": [
+        10,
+        0
+      ]
+    },
+    {
+      "position": 8,
+      "velocity": -25,
+      "hits": [
+        10,
+        0,
+        10
+      ]
+    }
+  ]
+}

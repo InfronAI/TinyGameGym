@@ -1,0 +1,12 @@
+{
+  "position": 2,
+  "velocity": 25,
+  "commands": [
+    0,
+    0
+  ],
+  "walls": [
+    0,
+    10
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "width": 3,
+  "height": 2,
+  "tiles": {
+    "A": [
+      "a",
+      "a",
+      "a",
+      "a"
+    ]
+  },
+  "moves": [
+    {
+      "tile": "A",
+      "x": 0,
+      "y": 0,
+      "rotation": 0
+    },
+    {
+      "tile": "A",
+      "x": 1,
+      "y": 0,
+      "rotation": 0
+    },
+    {
+      "tile": "A",
+      "x": 0,
+      "y": 1,
+      "rotation": 0
+    },
+    {
+      "tile": "A",
+      "x": 1,
+      "y": 1,
+      "rotation": 0
+    },
+    {
+      "tile": "A",
+      "x": 2,
+      "y": 1,
+      "rotation": 0
+    }
+  ]
+}

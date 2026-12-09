@@ -1,0 +1,1338 @@
+[
+  {
+    "name": "square-bonus",
+    "input": {
+      "width": 3,
+      "height": 2,
+      "tiles": {
+        "A": [
+          "a",
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "moves": [
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    "expected": {
+      "scores": [
+        0,
+        1,
+        1,
+        5,
+        1
+      ],
+      "total": 8,
+      "board": [
+        [
+          "A",
+          "A",
+          null
+        ],
+        [
+          "A",
+          "A",
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "rotate-to-match",
+    "input": {
+      "width": 3,
+      "height": 2,
+      "tiles": {
+        "A": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "B": [
+          "e",
+          "f",
+          "g",
+          "b"
+        ]
+      },
+      "moves": [
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": 0,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": 0,
+          "rotation": 0
+        }
+      ]
+    },
+    "expected": {
+      "scores": [
+        0,
+        null,
+        1
+      ],
+      "total": 1,
+      "board": [
+        [
+          "A",
+          "B",
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "name": "hole-completes-four",
+    "input": {
+      "width": 3,
+      "height": 3,
+      "tiles": {
+        "A": [
+          "a",
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "moves": [
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 2,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 2,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 2,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    "expected": {
+      "scores": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        16
+      ],
+      "total": 24,
+      "board": [
+        [
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "no-moves",
+    "input": {
+      "width": 1,
+      "height": 1,
+      "tiles": {},
+      "moves": []
+    },
+    "expected": {
+      "scores": [],
+      "total": 0,
+      "board": [
+        [
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "name": "deck-0",
+    "input": {
+      "width": 5,
+      "height": 3,
+      "tiles": {
+        "A": [
+          "a",
+          "a",
+          "a",
+          "a"
+        ],
+        "B": [
+          "a",
+          "b",
+          "a",
+          "b"
+        ]
+      },
+      "moves": [
+        {
+          "tile": "A",
+          "x": 1,
+          "y": -1,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": 0,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 0,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 3,
+          "y": -1,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": -1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 5,
+          "y": 3,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 4,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": -1,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 3,
+          "y": 1,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 3,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 1,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": -1,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": -1,
+          "y": 1,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 3,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": -1,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": -1,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 3,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 5,
+          "y": 0,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 2,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": 1,
+          "rotation": 1
+        }
+      ]
+    },
+    "expected": {
+      "scores": [
+        null,
+        0,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5
+      ],
+      "total": 7,
+      "board": [
+        [
+          null,
+          "B",
+          "A",
+          null,
+          null
+        ],
+        [
+          null,
+          "B",
+          "A",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "name": "deck-1",
+    "input": {
+      "width": 5,
+      "height": 3,
+      "tiles": {
+        "A": [
+          "a",
+          "a",
+          "a",
+          "a"
+        ],
+        "B": [
+          "a",
+          "b",
+          "a",
+          "b"
+        ]
+      },
+      "moves": [
+        {
+          "tile": "B",
+          "x": 0,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 5,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 0,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": -1,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 3,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 2,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 5,
+          "y": -1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 5,
+          "y": 2,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": -1,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 1,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 5,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 5,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 4,
+          "y": 1,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 1,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 3,
+          "y": -1,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": -1,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": 0,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": 0,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": 1,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 3,
+          "y": 0,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": -1,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": -1,
+          "y": 0,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 5,
+          "y": -1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": 1,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": 0,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": -1,
+          "rotation": 0
+        }
+      ]
+    },
+    "expected": {
+      "scores": [
+        null,
+        null,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0,
+      "board": [
+        [
+          null,
+          null,
+          "B",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "name": "deck-2",
+    "input": {
+      "width": 5,
+      "height": 3,
+      "tiles": {
+        "A": [
+          "a",
+          "a",
+          "a",
+          "a"
+        ],
+        "B": [
+          "a",
+          "b",
+          "a",
+          "b"
+        ]
+      },
+      "moves": [
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 2,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 0,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 0,
+          "y": -1,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 1,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 5,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 3,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 1,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 1,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 4,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": 3,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 5,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 5,
+          "y": 0,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 3,
+          "y": -1,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": 0,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": 3,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 5,
+          "y": 1,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 0,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": 1,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": -1,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": 0,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 3,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": 3,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 3,
+          "y": 1,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": -1,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 4,
+          "y": 1,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 4,
+          "y": 1,
+          "rotation": 3
+        }
+      ]
+    },
+    "expected": {
+      "scores": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "total": 0,
+      "board": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "B",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "name": "deck-3",
+    "input": {
+      "width": 5,
+      "height": 3,
+      "tiles": {
+        "A": [
+          "a",
+          "a",
+          "a",
+          "a"
+        ],
+        "B": [
+          "a",
+          "b",
+          "a",
+          "b"
+        ]
+      },
+      "moves": [
+        {
+          "tile": "B",
+          "x": 3,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": -1,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": 2,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": -1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 0,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 5,
+          "y": 3,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 5,
+          "y": -1,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 0,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": 3,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 3,
+          "y": 1,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": 2,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 2,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 1,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 5,
+          "y": 3,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 4,
+          "y": 3,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": -1,
+          "y": 0,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": -1,
+          "rotation": 1
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": -1,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 3,
+          "y": 0,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 1,
+          "rotation": 0
+        },
+        {
+          "tile": "A",
+          "x": 0,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 0,
+          "y": 1,
+          "rotation": 2
+        },
+        {
+          "tile": "A",
+          "x": 2,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 3,
+          "y": -1,
+          "rotation": 2
+        },
+        {
+          "tile": "B",
+          "x": 2,
+          "y": -1,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": 3,
+          "rotation": 1
+        },
+        {
+          "tile": "A",
+          "x": 3,
+          "y": 2,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": 1,
+          "y": 0,
+          "rotation": 0
+        },
+        {
+          "tile": "B",
+          "x": -1,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "B",
+          "x": 4,
+          "y": 2,
+          "rotation": 3
+        },
+        {
+          "tile": "A",
+          "x": -1,
+          "y": 1,
+          "rotation": 1
+        }
+      ]
+    },
+    "expected": {
+      "scores": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null
+      ],
+      "total": 3,
+      "board": [
+        [
+          null,
+          "B",
+          "B",
+          "B",
+          null
+        ],
+        [
+          null,
+          null,
+          "A",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  }
+]

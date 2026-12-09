@@ -1,0 +1,1 @@
+The WASM-4 browser runtime and cartridge encoder are from the `wasm4@2.7.1` npm distribution. The runtime is under `assets/runtime/slim/` and the encoder is under `lib/utils/z85.js`. License terms are reproduced in LICENSE.txt.

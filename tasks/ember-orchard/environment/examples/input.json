@@ -1,0 +1,15 @@
+{
+  "grid": [
+    "FTTT"
+  ],
+  "turns": [
+    {
+      "wind": "E",
+      "water": []
+    },
+    {
+      "wind": "E",
+      "water": []
+    }
+  ]
+}

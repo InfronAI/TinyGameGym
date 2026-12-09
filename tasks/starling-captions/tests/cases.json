@@ -1,0 +1,391 @@
+[
+  {
+    "name": "words-and-time",
+    "input": {
+      "width": 8,
+      "lines": 1,
+      "cues": [
+        {
+          "id": "a",
+          "start": 100,
+          "end": 301,
+          "text": "fog burns away"
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 100,
+          "end": 167,
+          "lines": [
+            "fog"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 167,
+          "end": 234,
+          "lines": [
+            "burns"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 234,
+          "end": 301,
+          "lines": [
+            "away"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "accent-and-cjk",
+    "input": {
+      "width": 5,
+      "lines": 2,
+      "cues": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 600,
+          "text": "étoile 星é"
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 600,
+          "lines": [
+            "étoil",
+            "e 星é"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "narrow-hard-break",
+    "input": {
+      "width": 3,
+      "lines": 1,
+      "cues": [
+        {
+          "id": "a",
+          "start": 10,
+          "end": 13,
+          "text": "星火✨xy"
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 10,
+          "end": 10,
+          "lines": [
+            "星"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 10,
+          "end": 11,
+          "lines": [
+            "火"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 11,
+          "end": 12,
+          "lines": [
+            "✨x"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 12,
+          "end": 13,
+          "lines": [
+            "y"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "color-text-is-literal",
+    "input": {
+      "width": 8,
+      "lines": 2,
+      "cues": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 15,
+          "text": "[wind] 蓝 鸟"
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 15,
+          "lines": [
+            "[wind]",
+            "蓝 鸟"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "zero-time-pages",
+    "input": {
+      "width": 3,
+      "lines": 1,
+      "cues": [
+        {
+          "id": "a",
+          "start": 3,
+          "end": 4,
+          "text": "one two six"
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 3,
+          "end": 3,
+          "lines": [
+            "one"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 3,
+          "end": 3,
+          "lines": [
+            "two"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 3,
+          "end": 4,
+          "lines": [
+            "six"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "required-newlines",
+    "input": {
+      "width": 5,
+      "lines": 2,
+      "cues": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 90,
+          "text": "  a  b\n\n星  星  \n "
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 45,
+          "lines": [
+            "a b",
+            ""
+          ]
+        },
+        {
+          "id": "a",
+          "start": 45,
+          "end": 90,
+          "lines": [
+            "星 星",
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "overwide-and-empty",
+    "input": {
+      "width": 1,
+      "lines": 2,
+      "cues": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 15,
+          "text": "星火é a"
+        },
+        {
+          "id": "b",
+          "start": 15,
+          "end": 20,
+          "text": "  "
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 7,
+          "lines": [
+            "星",
+            "火"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 7,
+          "end": 15,
+          "lines": [
+            "é",
+            "a"
+          ]
+        },
+        {
+          "id": "b",
+          "start": 15,
+          "end": 20,
+          "lines": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "multicue",
+    "input": {
+      "width": 5,
+      "lines": 1,
+      "cues": [
+        {
+          "id": "z",
+          "start": 10,
+          "end": 15,
+          "text": "abc"
+        },
+        {
+          "id": "a",
+          "start": 0,
+          "end": 30,
+          "text": "abc def"
+        },
+        {
+          "id": "b",
+          "start": 9,
+          "end": 10,
+          "text": ""
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "z",
+          "start": 10,
+          "end": 15,
+          "lines": [
+            "abc"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 0,
+          "end": 15,
+          "lines": [
+            "abc"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 15,
+          "end": 30,
+          "lines": [
+            "def"
+          ]
+        },
+        {
+          "id": "b",
+          "start": 9,
+          "end": 10,
+          "lines": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "wrapping-before-long-word",
+    "input": {
+      "width": 5,
+      "lines": 2,
+      "cues": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 11,
+          "text": "a eggshell 火种 b"
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "id": "a",
+          "start": 0,
+          "end": 3,
+          "lines": [
+            "a",
+            "eggsh"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 3,
+          "end": 7,
+          "lines": [
+            "ell",
+            "火种"
+          ]
+        },
+        {
+          "id": "a",
+          "start": 7,
+          "end": 11,
+          "lines": [
+            "b"
+          ]
+        }
+      ]
+    }
+  }
+]

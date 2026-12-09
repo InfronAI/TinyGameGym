@@ -1,0 +1,455 @@
+[
+  {
+    "name": "sorted-rounds",
+    "input": {
+      "nodes": [
+        "well",
+        "fig",
+        "oak"
+      ],
+      "edges": [
+        {
+          "from": "well",
+          "to": "oak",
+          "capacity": 4
+        },
+        {
+          "from": "well",
+          "to": "fig",
+          "capacity": 4
+        }
+      ],
+      "pulses": [
+        {
+          "well": 5
+        }
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {
+            "fig": 3,
+            "oak": 2
+          },
+          "spill": {},
+          "flows": [
+            {
+              "from": "well",
+              "to": "fig",
+              "units": 3
+            },
+            {
+              "from": "well",
+              "to": "oak",
+              "units": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "cap-and-spill",
+    "input": {
+      "nodes": [
+        "s",
+        "a",
+        "b"
+      ],
+      "edges": [
+        {
+          "from": "s",
+          "to": "a",
+          "capacity": 1
+        },
+        {
+          "from": "s",
+          "to": "b",
+          "capacity": 2
+        }
+      ],
+      "pulses": [
+        {
+          "s": 7
+        },
+        {
+          "s": 1
+        }
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {
+            "a": 1,
+            "b": 2
+          },
+          "spill": {
+            "s": 4
+          },
+          "flows": [
+            {
+              "from": "s",
+              "to": "a",
+              "units": 1
+            },
+            {
+              "from": "s",
+              "to": "b",
+              "units": 2
+            }
+          ]
+        },
+        {
+          "basins": {
+            "a": 1
+          },
+          "spill": {},
+          "flows": [
+            {
+              "from": "s",
+              "to": "a",
+              "units": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "merging-catchments",
+    "input": {
+      "nodes": [
+        "a",
+        "b",
+        "c",
+        "s"
+      ],
+      "edges": [
+        {
+          "from": "s",
+          "to": "b",
+          "capacity": 5
+        },
+        {
+          "from": "s",
+          "to": "a",
+          "capacity": 5
+        },
+        {
+          "from": "b",
+          "to": "c",
+          "capacity": 3
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "capacity": 5
+        }
+      ],
+      "pulses": [
+        {
+          "s": 9,
+          "b": 3,
+          "c": 2
+        }
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {
+            "c": 10
+          },
+          "spill": {
+            "b": 4
+          },
+          "flows": [
+            {
+              "from": "a",
+              "to": "c",
+              "units": 5
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "units": 3
+            },
+            {
+              "from": "s",
+              "to": "a",
+              "units": 5
+            },
+            {
+              "from": "s",
+              "to": "b",
+              "units": 4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "disconnected-and-dry",
+    "input": {
+      "nodes": [
+        "c",
+        "b",
+        "a"
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "b",
+          "capacity": 2
+        }
+      ],
+      "pulses": [
+        {
+          "c": 5
+        },
+        {}
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {
+            "c": 5
+          },
+          "spill": {},
+          "flows": []
+        },
+        {
+          "basins": {},
+          "spill": {},
+          "flows": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "closed-valves",
+    "input": {
+      "nodes": [
+        "a",
+        "b"
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "b",
+          "capacity": 0
+        }
+      ],
+      "pulses": [
+        {
+          "a": 5
+        }
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {},
+          "spill": {
+            "a": 5
+          },
+          "flows": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "do-not-retain-spill",
+    "input": {
+      "nodes": [
+        "a",
+        "b"
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "b",
+          "capacity": 2
+        }
+      ],
+      "pulses": [
+        {
+          "a": 6
+        },
+        {}
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {
+            "b": 2
+          },
+          "spill": {
+            "a": 4
+          },
+          "flows": [
+            {
+              "from": "a",
+              "to": "b",
+              "units": 2
+            }
+          ]
+        },
+        {
+          "basins": {},
+          "spill": {},
+          "flows": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "injected-downstream",
+    "input": {
+      "nodes": [
+        "s",
+        "mid",
+        "end"
+      ],
+      "edges": [
+        {
+          "from": "s",
+          "to": "mid",
+          "capacity": 3
+        },
+        {
+          "from": "mid",
+          "to": "end",
+          "capacity": 2
+        }
+      ],
+      "pulses": [
+        {
+          "end": 3,
+          "mid": 2
+        },
+        {
+          "s": 3,
+          "mid": 1
+        }
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {
+            "end": 5
+          },
+          "spill": {},
+          "flows": [
+            {
+              "from": "mid",
+              "to": "end",
+              "units": 2
+            }
+          ]
+        },
+        {
+          "basins": {
+            "end": 2
+          },
+          "spill": {
+            "mid": 2
+          },
+          "flows": [
+            {
+              "from": "mid",
+              "to": "end",
+              "units": 2
+            },
+            {
+              "from": "s",
+              "to": "mid",
+              "units": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "large-integer",
+    "input": {
+      "nodes": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "b",
+          "capacity": 100000000
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "capacity": 1000000000
+        },
+        {
+          "from": "a",
+          "to": "d",
+          "capacity": 1000000000
+        }
+      ],
+      "pulses": [
+        {
+          "a": 900000003
+        }
+      ]
+    },
+    "expected": {
+      "pulses": [
+        {
+          "basins": {
+            "b": 100000000,
+            "c": 400000002,
+            "d": 400000001
+          },
+          "spill": {},
+          "flows": [
+            {
+              "from": "a",
+              "to": "b",
+              "units": 100000000
+            },
+            {
+              "from": "a",
+              "to": "c",
+              "units": 400000002
+            },
+            {
+              "from": "a",
+              "to": "d",
+              "units": 400000001
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "no-pulses",
+    "input": {
+      "nodes": [
+        "a"
+      ],
+      "edges": [],
+      "pulses": []
+    },
+    "expected": {
+      "pulses": []
+    }
+  }
+]

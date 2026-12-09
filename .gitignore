@@ -1,0 +1,8 @@
+.tools/
+node_modules/
+jobs/
+.screenshots/
+.DS_Store
+
+*.log
+npm-debug.log*

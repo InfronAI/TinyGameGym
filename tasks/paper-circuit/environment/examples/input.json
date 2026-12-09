@@ -1,0 +1,47 @@
+{
+  "playerHp": 8,
+  "enemyHp": 6,
+  "cards": {
+    "c": {
+      "cost": 1,
+      "effect": "charge",
+      "amount": 2
+    },
+    "p": {
+      "cost": 2,
+      "effect": "pulse",
+      "amount": 4
+    },
+    "g": {
+      "cost": 1,
+      "effect": "guard",
+      "amount": 3
+    },
+    "d": {
+      "cost": 0,
+      "effect": "draw",
+      "amount": 3
+    },
+    "h": {
+      "cost": 1,
+      "effect": "heal",
+      "amount": 3
+    }
+  },
+  "deck": [
+    "c",
+    "p",
+    "g"
+  ],
+  "turns": [
+    {
+      "draw": 3,
+      "plays": [
+        "c",
+        "p",
+        "g"
+      ],
+      "attack": 9
+    }
+  ]
+}

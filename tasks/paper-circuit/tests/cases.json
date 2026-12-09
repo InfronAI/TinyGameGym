@@ -1,0 +1,1028 @@
+[
+  {
+    "name": "charge-then-pulse",
+    "input": {
+      "playerHp": 8,
+      "enemyHp": 6,
+      "cards": {
+        "c": {
+          "cost": 1,
+          "effect": "charge",
+          "amount": 2
+        },
+        "p": {
+          "cost": 2,
+          "effect": "pulse",
+          "amount": 4
+        },
+        "g": {
+          "cost": 1,
+          "effect": "guard",
+          "amount": 3
+        },
+        "d": {
+          "cost": 0,
+          "effect": "draw",
+          "amount": 3
+        },
+        "h": {
+          "cost": 1,
+          "effect": "heal",
+          "amount": 3
+        }
+      },
+      "deck": [
+        "c",
+        "p",
+        "g"
+      ],
+      "turns": [
+        {
+          "draw": 3,
+          "plays": [
+            "c",
+            "p",
+            "g"
+          ],
+          "attack": 9
+        }
+      ]
+    },
+    "expected": {
+      "playerHp": 8,
+      "enemyHp": 0,
+      "charge": 0,
+      "hand": [
+        "g"
+      ],
+      "deck": [],
+      "discard": [
+        "c",
+        "p"
+      ],
+      "played": [
+        [
+          "c",
+          "p"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "discard-order",
+    "input": {
+      "playerHp": 8,
+      "enemyHp": 9,
+      "cards": {
+        "c": {
+          "cost": 1,
+          "effect": "charge",
+          "amount": 2
+        },
+        "p": {
+          "cost": 2,
+          "effect": "pulse",
+          "amount": 4
+        },
+        "g": {
+          "cost": 1,
+          "effect": "guard",
+          "amount": 3
+        },
+        "d": {
+          "cost": 0,
+          "effect": "draw",
+          "amount": 3
+        },
+        "h": {
+          "cost": 1,
+          "effect": "heal",
+          "amount": 3
+        }
+      },
+      "deck": [
+        "p",
+        "g",
+        "d"
+      ],
+      "turns": [
+        {
+          "draw": 3,
+          "plays": [
+            "p",
+            "g"
+          ],
+          "attack": 5
+        },
+        {
+          "draw": 0,
+          "plays": [
+            "d",
+            "p",
+            "g"
+          ],
+          "attack": 1
+        }
+      ]
+    },
+    "expected": {
+      "playerHp": 6,
+      "enemyHp": 1,
+      "charge": 0,
+      "hand": [],
+      "deck": [],
+      "discard": [
+        "d",
+        "p",
+        "g"
+      ],
+      "played": [
+        [
+          "p",
+          "g"
+        ],
+        [
+          "d",
+          "p",
+          "g"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "draw-cannot-draw-itself",
+    "input": {
+      "playerHp": 8,
+      "enemyHp": 9,
+      "cards": {
+        "c": {
+          "cost": 1,
+          "effect": "charge",
+          "amount": 2
+        },
+        "p": {
+          "cost": 2,
+          "effect": "pulse",
+          "amount": 4
+        },
+        "g": {
+          "cost": 1,
+          "effect": "guard",
+          "amount": 3
+        },
+        "d": {
+          "cost": 0,
+          "effect": "draw",
+          "amount": 3
+        },
+        "h": {
+          "cost": 1,
+          "effect": "heal",
+          "amount": 3
+        }
+      },
+      "deck": [
+        "d"
+      ],
+      "turns": [
+        {
+          "draw": 1,
+          "plays": [
+            "d",
+            "d"
+          ],
+          "attack": 0
+        }
+      ]
+    },
+    "expected": {
+      "playerHp": 8,
+      "enemyHp": 9,
+      "charge": 0,
+      "hand": [],
+      "deck": [],
+      "discard": [
+        "d"
+      ],
+      "played": [
+        [
+          "d"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "defeat",
+    "input": {
+      "playerHp": 2,
+      "enemyHp": 9,
+      "cards": {
+        "c": {
+          "cost": 1,
+          "effect": "charge",
+          "amount": 2
+        },
+        "p": {
+          "cost": 2,
+          "effect": "pulse",
+          "amount": 4
+        },
+        "g": {
+          "cost": 1,
+          "effect": "guard",
+          "amount": 3
+        },
+        "d": {
+          "cost": 0,
+          "effect": "draw",
+          "amount": 3
+        },
+        "h": {
+          "cost": 1,
+          "effect": "heal",
+          "amount": 3
+        }
+      },
+      "deck": [
+        "p"
+      ],
+      "turns": [
+        {
+          "draw": 0,
+          "plays": [
+            "p"
+          ],
+          "attack": 3
+        },
+        {
+          "draw": 1,
+          "plays": [
+            "p"
+          ],
+          "attack": 0
+        }
+      ]
+    },
+    "expected": {
+      "playerHp": 0,
+      "enemyHp": 9,
+      "charge": 0,
+      "hand": [],
+      "deck": [
+        "p"
+      ],
+      "discard": [],
+      "played": [
+        []
+      ]
+    }
+  },
+  {
+    "name": "duel-0",
+    "input": {
+      "playerHp": 6,
+      "enemyHp": 10,
+      "cards": {
+        "c": {
+          "cost": 1,
+          "effect": "charge",
+          "amount": 2
+        },
+        "p": {
+          "cost": 2,
+          "effect": "pulse",
+          "amount": 4
+        },
+        "g": {
+          "cost": 1,
+          "effect": "guard",
+          "amount": 3
+        },
+        "d": {
+          "cost": 0,
+          "effect": "draw",
+          "amount": 3
+        },
+        "h": {
+          "cost": 1,
+          "effect": "heal",
+          "amount": 3
+        }
+      },
+      "deck": [
+        "p",
+        "h",
+        "g",
+        "h",
+        "c",
+        "c"
+      ],
+      "turns": [
+        {
+          "draw": 2,
+          "plays": [
+            "p",
+            "p",
+            "g",
+            "c",
+            "c",
+            "c",
+            "g"
+          ],
+          "attack": 0
+        },
+        {
+          "draw": 4,
+          "plays": [
+            "c",
+            "g",
+            "g",
+            "d",
+            "p",
+            "h",
+            "p"
+          ],
+          "attack": 3
+        },
+        {
+          "draw": 3,
+          "plays": [
+            "g",
+            "c",
+            "g",
+            "g",
+            "h",
+            "d",
+            "c"
+          ],
+          "attack": 4
+        },
+        {
+          "draw": 4,
+          "plays": [
+            "h",
+            "c",
+            "c",
+            "c",
+            "g",
+            "c",
+            "g"
+          ],
+          "attack": 4
+        },
+        {
+          "draw": 4,
+          "plays": [
+            "p",
+            "g",
+            "g",
+            "g",
+            "c",
+            "h",
+            "c"
+          ],
+          "attack": 4
+        }
+      ]
+    },
+    "expected": {
+      "playerHp": 2,
+      "enemyHp": 0,
+      "charge": 0,
+      "hand": [
+        "g",
+        "h",
+        "h",
+        "c",
+        "c"
+      ],
+      "deck": [],
+      "discard": [
+        "p"
+      ],
+      "played": [
+        [
+          "p"
+        ],
+        [
+          "c",
+          "g",
+          "h"
+        ],
+        [
+          "g",
+          "c",
+          "h"
+        ],
+        [
+          "h",
+          "c",
+          "c"
+        ],
+        [
+          "p"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "duel-1",
+    "input": {
+      "playerHp": 7,
+      "enemyHp": 10,
+      "cards": {
+        "c": {
+          "cost": 1,
+          "effect": "charge",
+          "amount": 2
+        },
+        "p": {
+          "cost": 2,
+          "effect": "pulse",
+          "amount": 4
+        },
+        "g": {
+          "cost": 1,
+          "effect": "guard",
+          "amount": 3
+        },
+        "d": {
+          "cost": 0,
+          "effect": "draw",
+          "amount": 3
+        },
+        "h": {
+          "cost": 1,
+          "effect": "heal",
+          "amount": 3
+        }
+      },
+      "deck": [
+        "h",
+        "g",
+        "d",
+        "p",
+        "p",
+        "c",
+        "p"
+      ],
+      "turns": [
+        {
+          "draw": 2,
+          "plays": [
+            "p",
+            "p",
+            "g",
+            "d",
+            "d",
+            "d",
+            "d"
+          ],
+          "attack": 0
+        },
+        {
+          "draw": 4,
+          "plays": [
+            "h",
+            "p",
+            "p",
+            "h",
+            "g",
+            "h",
+            "d"
+          ],
+          "attack": 4
+        },
+        {
+          "draw": 3,
+          "plays": [
+            "c",
+            "d",
+            "d",
+            "p",
+            "d",
+            "c",
+            "p"
+          ],
+          "attack": 4
+        },
+        {
+          "draw": 3,
+          "plays": [
+            "d",
+            "h",
+            "d",
+            "h",
+            "c",
+            "c",
+            "g"
+          ],
+          "attack": 4
+        },
+        {
+          "draw": 1,
+          "plays": [
+            "h",
+            "h",
+            "h",
+            "p",
+            "c",
+            "p",
+            "d"
+          ],
+          "attack": 1
+        }
+      ]
+    },
+    "expected": {
+      "playerHp": 3,
+      "enemyHp": 0,
+      "charge": 0,
+      "hand": [
+        "p",
+        "g",
+        "h",
+        "p",
+        "c"
+      ],
+      "deck": [],
+      "discard": [
+        "d",
+        "p"
+      ],
+      "played": [
+        [
+          "g"
+        ],
+        [
+          "h",
+          "p",
+          "d"
+        ],
+        [
+          "c",
+          "d",
+          "p"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "duel-2",
+    "input": {
+      "playerHp": 8,
+      "enemyHp": 10,
+      "cards": {
+        "c": {
+          "cost": 1,
+          "effect": "charge",
+          "amount": 2
+        },
+        "p": {
+          "cost": 2,
+          "effect": "pulse",
+          "amount": 4
+        },
+        "g": {
+          "cost": 1,
+          "effect": "guard",
+          "amount": 3
+        },
+        "d": {
+          "cost": 0,
+          "effect": "draw",
+          "amount": 3
+        },
+        "h": {
+          "cost": 1,
+          "effect": "heal",
+          "amount": 3
+        }
+      },
+      "deck": [
+        "g",
+        "d",
+        "h",
+        "p",
+        "p",
+        "c",
+        "d",
+        "c"
+      ],
+      "turns": [
+        {
+          "draw": 1,
+          "plays": [
+            "d",
+            "h",
+            "p",
+            "g",
+            "c",
+            "c",
+            "h"
+          ],
+          "attack": 5
+        },
+        {
+          "draw": 1,
+          "plays": [
+            "c",
+            "h",
+            "h",
+            "g",
+            "p",
+            "g",
+            "p"
+          ],
+          "attack": 2
+        },
+        {
+          "draw": 1,
+          "plays": [
+            "h",
+            "d",
+            "p",
+            "g",
+            "c",
+            "p",
+            "h"
+          ],
+          "attack": 3
+        },
+        {
+          "draw": 1,
+          "plays": [
+            "p",
+            "h",
+            "d",
+            "c",
+            "p",
+            "h",
+            "h"
+          ],
+          "attack": 5
+        },
+        {
+          "draw": 1,
+          "plays": [
+            "p",
+            "p",
+            "g",
+            "d",
+            "g",
+            "d",
+            "h"
+          ],
+          "attack": 3
+        }
+      ]
+    },
+    "expected": {
+      "playerHp": 0,
+      "enemyHp": 2,
+      "charge": 2,
+      "hand": [
+        "c",
+        "g",
+        "h"
+      ],
+      "deck": [
+        "d",
+        "p",
+        "p"
+      ],
+      "discard": [
+        "d",
+        "c"
+      ],
+      "played": [
+        [
+          "g"
+        ],
+        [],
+        [
+          "h",
+          "d",
+          "p"
+        ],
+        [
+          "p",
+          "d",
+          "c"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "duel-3",
+    "input": {
+      "playerHp": 9,
+      "enemyHp": 10,
+      "cards": {
+        "c": {
+          "cost": 1,
+          "effect": "charge",
+          "amount": 2
+        },
+        "p": {
+          "cost": 2,
+          "effect": "pulse",
+          "amount": 4
+        },
+        "g": {
+          "cost": 1,
+          "effect": "guard",
+          "amount": 3
+        },
+        "d": {
+          "cost": 0,
+          "effect": "draw",
+          "amount": 3
+        },
+        "h": {
+          "cost": 1,
+          "effect": "heal",
+          "amount": 3
+        }
+      },
+      "deck": [
+        "d",
+        "d",
+        "c",
+        "d",
+        "c",
+        "g",
+        "g",
+        "h",
+        "p"
+      ],
+      "turns": [
+        {
+          "draw": 1,
+          "plays": [
+            "c",
+            "g",
+            "c",
+            "c",
+            "d",
+            "p",
+            "h"
+          ],
+          "attack": 5
+        },
+        {
+          "draw": 4,
+          "plays": [
+            "h",
+            "c",
+            "h",
+            "c",
+            "c",
+            "g",
+            "c"
+          ],
+          "attack": 4
+        },
+        {
+          "draw": 4,
+          "plays": [
+            "g",
+            "c",
+            "p",
+            "p",
+            "p",
+            "p",
+            "c"
+          ],
+          "attack": 3
+        },
+        {
+          "draw": 2,
+          "plays": [
+            "c",
+            "h",
+            "c",
+            "d",
+            "p",
+            "p",
+            "c"
+          ],
+          "attack": 4
+        },
+        {
+          "draw": 1,
+          "plays": [
+            "p",
+            "d",
+            "p",
+            "c",
+            "h",
+            "h",
+            "d"
+          ],
+          "attack": 1
+        }
+      ]
+    },
+    "expected": {
+      "playerHp": 2,
+      "enemyHp": 0,
+      "charge": 0,
+      "hand": [
+        "d",
+        "g",
+        "d",
+        "g",
+        "c",
+        "h",
+        "d"
+      ],
+      "deck": [
+        "c"
+      ],
+      "discard": [
+        "p"
+      ],
+      "played": [
+        [
+          "d"
+        ],
+        [
+          "h",
+          "c",
+          "c"
+        ],
+        [
+          "g",
+          "c"
+        ],
+        [
+          "c",
+          "h",
+          "d",
+          "c"
+        ],
+        [
+          "p"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "duel-4",
+    "input": {
+      "playerHp": 10,
+      "enemyHp": 10,
+      "cards": {
+        "c": {
+          "cost": 1,
+          "effect": "charge",
+          "amount": 2
+        },
+        "p": {
+          "cost": 2,
+          "effect": "pulse",
+          "amount": 4
+        },
+        "g": {
+          "cost": 1,
+          "effect": "guard",
+          "amount": 3
+        },
+        "d": {
+          "cost": 0,
+          "effect": "draw",
+          "amount": 3
+        },
+        "h": {
+          "cost": 1,
+          "effect": "heal",
+          "amount": 3
+        }
+      },
+      "deck": [
+        "p",
+        "d",
+        "d",
+        "h",
+        "d",
+        "d",
+        "d",
+        "p",
+        "p",
+        "d"
+      ],
+      "turns": [
+        {
+          "draw": 3,
+          "plays": [
+            "p",
+            "d",
+            "h",
+            "p",
+            "c",
+            "g",
+            "c"
+          ],
+          "attack": 2
+        },
+        {
+          "draw": 1,
+          "plays": [
+            "g",
+            "c",
+            "d",
+            "h",
+            "c",
+            "g",
+            "c"
+          ],
+          "attack": 4
+        },
+        {
+          "draw": 4,
+          "plays": [
+            "d",
+            "c",
+            "d",
+            "c",
+            "g",
+            "g",
+            "c"
+          ],
+          "attack": 2
+        },
+        {
+          "draw": 4,
+          "plays": [
+            "h",
+            "p",
+            "g",
+            "c",
+            "c",
+            "g",
+            "g"
+          ],
+          "attack": 4
+        },
+        {
+          "draw": 1,
+          "plays": [
+            "h",
+            "c",
+            "d",
+            "d",
+            "g",
+            "c",
+            "d"
+          ],
+          "attack": 5
+        }
+      ]
+    },
+    "expected": {
+      "playerHp": 0,
+      "enemyHp": 2,
+      "charge": 0,
+      "hand": [
+        "p",
+        "p",
+        "d",
+        "d",
+        "d",
+        "p",
+        "h",
+        "d",
+        "d"
+      ],
+      "deck": [],
+      "discard": [
+        "d"
+      ],
+      "played": [
+        [
+          "p",
+          "d",
+          "h"
+        ],
+        [
+          "d"
+        ],
+        [
+          "d",
+          "d"
+        ],
+        [
+          "h",
+          "p"
+        ],
+        [
+          "h",
+          "d",
+          "d",
+          "d"
+        ]
+      ]
+    }
+  }
+]

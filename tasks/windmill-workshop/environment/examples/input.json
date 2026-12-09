@@ -1,0 +1,48 @@
+{
+  "stock": {
+    "ore": 5,
+    "wood": 6
+  },
+  "recipes": {
+    "axle": {
+      "yield": 2,
+      "ingredients": {
+        "ore": 3
+      }
+    },
+    "wheel": {
+      "yield": 1,
+      "ingredients": {
+        "axle": 2,
+        "wood": 1
+      }
+    },
+    "cart": {
+      "yield": 1,
+      "ingredients": {
+        "wheel": 2,
+        "wood": 2
+      }
+    },
+    "stool": {
+      "yield": 2,
+      "ingredients": {
+        "wood": 1
+      }
+    }
+  },
+  "orders": [
+    {
+      "item": "axle",
+      "count": 1
+    },
+    {
+      "item": "axle",
+      "count": 1
+    },
+    {
+      "item": "stool",
+      "count": 1
+    }
+  ]
+}

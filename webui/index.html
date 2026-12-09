@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TinyGameGym</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/favicon.png" width="28" height="28" alt=""><span class="brand-name">TinyGame<span>Gym</span></span></a>
+  <nav aria-label="主导航">
+    <a href="/">运行记录</a><a href="/tasks">任务清单</a><a href="/leaderboard">模型排行</a>
+  </nav>
+  <button id="directory" aria-controls="sidebar" aria-expanded="true" hidden>运行目录</button>
+</header>
+<div class="layout">
+  <aside id="sidebar" aria-label="运行目录" hidden>
+    <div class="sidebar-head">
+      <div class="section-bar"><h2>运行目录</h2><button id="refresh">刷新</button></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <input id="search" type="search" placeholder="搜索任务、运行或模型" aria-label="搜索运行">
+      <div class="filters">
+        <select id="status" aria-label="筛选状态"><option value="">全部状态</option><option value="done">已完成</option><option value="timeout">超时</option><option value="error">异常</option><option value="running">运行中</option></select>
+        <select id="agent" aria-label="筛选 Agent"><option value="">全部 Agent</option></select>
+      </div>
+    </div>
+    <nav id="runs" aria-label="Harbor 运行"></nav>
+    <p id="directory-message" role="status" class="directory-message"></p>
+  </aside>
+  <main id="content" aria-busy="true"><p class="empty">正在读取本地记录…</p></main>
+</div>
+</body>
+</html>

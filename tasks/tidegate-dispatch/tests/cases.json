@@ -1,0 +1,978 @@
+[
+  {
+    "name": "wait-for-tide",
+    "input": {
+      "period": 10,
+      "open": 5,
+      "horizon": 22,
+      "vehicles": [
+        {
+          "id": "late",
+          "arrival": 4,
+          "priority": 8,
+          "load": 3
+        },
+        {
+          "id": "small",
+          "arrival": 4,
+          "priority": 0,
+          "load": 1
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "small",
+          4,
+          5
+        ],
+        [
+          "late",
+          10,
+          13
+        ]
+      ],
+      "waiting": []
+    }
+  },
+  {
+    "name": "same-instant",
+    "input": {
+      "period": 10,
+      "open": 10,
+      "horizon": 7,
+      "vehicles": [
+        {
+          "id": "a",
+          "arrival": 0,
+          "priority": 1,
+          "load": 2
+        },
+        {
+          "id": "b",
+          "arrival": 2,
+          "priority": 3,
+          "load": 5
+        },
+        {
+          "id": "c",
+          "arrival": 0,
+          "priority": 0,
+          "load": 1
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "a",
+          0,
+          2
+        ],
+        [
+          "b",
+          2,
+          7
+        ]
+      ],
+      "waiting": [
+        "c"
+      ]
+    }
+  },
+  {
+    "name": "id-tie",
+    "input": {
+      "period": 4,
+      "open": 3,
+      "horizon": 4,
+      "vehicles": [
+        {
+          "id": "z",
+          "arrival": 0,
+          "priority": 1,
+          "load": 2
+        },
+        {
+          "id": "a",
+          "arrival": 0,
+          "priority": 1,
+          "load": 2
+        },
+        {
+          "id": "b",
+          "arrival": 0,
+          "priority": 1,
+          "load": 2
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "a",
+          0,
+          2
+        ]
+      ],
+      "waiting": [
+        "b",
+        "z"
+      ]
+    }
+  },
+  {
+    "name": "closed",
+    "input": {
+      "period": 3,
+      "open": 1,
+      "horizon": 9,
+      "vehicles": [
+        {
+          "id": "long",
+          "arrival": 0,
+          "priority": 9,
+          "load": 2
+        }
+      ]
+    },
+    "expected": {
+      "departures": [],
+      "waiting": [
+        "long"
+      ]
+    }
+  },
+  {
+    "name": "empty",
+    "input": {
+      "period": 3,
+      "open": 1,
+      "horizon": 9,
+      "vehicles": []
+    },
+    "expected": {
+      "departures": [],
+      "waiting": []
+    }
+  },
+  {
+    "name": "dispatch-0",
+    "input": {
+      "period": 11,
+      "open": 2,
+      "horizon": 62,
+      "vehicles": [
+        {
+          "id": "v00",
+          "arrival": 29,
+          "priority": 2,
+          "load": 4
+        },
+        {
+          "id": "v01",
+          "arrival": 17,
+          "priority": 1,
+          "load": 4
+        },
+        {
+          "id": "v02",
+          "arrival": 52,
+          "priority": 3,
+          "load": 9
+        },
+        {
+          "id": "v03",
+          "arrival": 50,
+          "priority": 1,
+          "load": 2
+        },
+        {
+          "id": "v04",
+          "arrival": 27,
+          "priority": -1,
+          "load": 2
+        },
+        {
+          "id": "v05",
+          "arrival": 21,
+          "priority": 3,
+          "load": 5
+        },
+        {
+          "id": "v06",
+          "arrival": 60,
+          "priority": 0,
+          "load": 2
+        },
+        {
+          "id": "v07",
+          "arrival": 64,
+          "priority": 3,
+          "load": 3
+        },
+        {
+          "id": "v08",
+          "arrival": 26,
+          "priority": 0,
+          "load": 5
+        },
+        {
+          "id": "v09",
+          "arrival": 34,
+          "priority": 1,
+          "load": 8
+        },
+        {
+          "id": "v10",
+          "arrival": 11,
+          "priority": 3,
+          "load": 8
+        },
+        {
+          "id": "v11",
+          "arrival": 50,
+          "priority": 0,
+          "load": 4
+        },
+        {
+          "id": "v12",
+          "arrival": 63,
+          "priority": -2,
+          "load": 8
+        },
+        {
+          "id": "v13",
+          "arrival": 10,
+          "priority": 3,
+          "load": 3
+        },
+        {
+          "id": "v14",
+          "arrival": 24,
+          "priority": 3,
+          "load": 3
+        },
+        {
+          "id": "v15",
+          "arrival": 66,
+          "priority": -2,
+          "load": 2
+        },
+        {
+          "id": "v16",
+          "arrival": 57,
+          "priority": 3,
+          "load": 5
+        },
+        {
+          "id": "v17",
+          "arrival": 27,
+          "priority": -1,
+          "load": 1
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "v04",
+          33,
+          35
+        ],
+        [
+          "v17",
+          44,
+          45
+        ],
+        [
+          "v03",
+          55,
+          57
+        ]
+      ],
+      "waiting": [
+        "v00",
+        "v01",
+        "v02",
+        "v05",
+        "v06",
+        "v07",
+        "v08",
+        "v09",
+        "v10",
+        "v11",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "v16"
+      ]
+    }
+  },
+  {
+    "name": "dispatch-1",
+    "input": {
+      "period": 11,
+      "open": 3,
+      "horizon": 62,
+      "vehicles": [
+        {
+          "id": "v00",
+          "arrival": 21,
+          "priority": -2,
+          "load": 8
+        },
+        {
+          "id": "v01",
+          "arrival": 49,
+          "priority": -2,
+          "load": 4
+        },
+        {
+          "id": "v02",
+          "arrival": 0,
+          "priority": -1,
+          "load": 8
+        },
+        {
+          "id": "v03",
+          "arrival": 2,
+          "priority": 3,
+          "load": 3
+        },
+        {
+          "id": "v04",
+          "arrival": 59,
+          "priority": -1,
+          "load": 3
+        },
+        {
+          "id": "v05",
+          "arrival": 42,
+          "priority": -1,
+          "load": 3
+        },
+        {
+          "id": "v06",
+          "arrival": 7,
+          "priority": -1,
+          "load": 2
+        },
+        {
+          "id": "v07",
+          "arrival": 35,
+          "priority": 0,
+          "load": 9
+        },
+        {
+          "id": "v08",
+          "arrival": 18,
+          "priority": -1,
+          "load": 8
+        },
+        {
+          "id": "v09",
+          "arrival": 35,
+          "priority": 0,
+          "load": 1
+        },
+        {
+          "id": "v10",
+          "arrival": 35,
+          "priority": 3,
+          "load": 5
+        },
+        {
+          "id": "v11",
+          "arrival": 36,
+          "priority": -2,
+          "load": 2
+        },
+        {
+          "id": "v12",
+          "arrival": 58,
+          "priority": 2,
+          "load": 9
+        },
+        {
+          "id": "v13",
+          "arrival": 9,
+          "priority": 2,
+          "load": 6
+        },
+        {
+          "id": "v14",
+          "arrival": 55,
+          "priority": -2,
+          "load": 6
+        },
+        {
+          "id": "v15",
+          "arrival": 44,
+          "priority": 0,
+          "load": 8
+        },
+        {
+          "id": "v16",
+          "arrival": 0,
+          "priority": 1,
+          "load": 9
+        },
+        {
+          "id": "v17",
+          "arrival": 31,
+          "priority": -2,
+          "load": 6
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "v03",
+          11,
+          14
+        ],
+        [
+          "v06",
+          22,
+          24
+        ],
+        [
+          "v09",
+          35,
+          36
+        ],
+        [
+          "v05",
+          44,
+          47
+        ],
+        [
+          "v11",
+          55,
+          57
+        ]
+      ],
+      "waiting": [
+        "v00",
+        "v01",
+        "v02",
+        "v04",
+        "v07",
+        "v08",
+        "v10",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17"
+      ]
+    }
+  },
+  {
+    "name": "dispatch-2",
+    "input": {
+      "period": 11,
+      "open": 4,
+      "horizon": 62,
+      "vehicles": [
+        {
+          "id": "v00",
+          "arrival": 62,
+          "priority": 1,
+          "load": 1
+        },
+        {
+          "id": "v01",
+          "arrival": 0,
+          "priority": 1,
+          "load": 2
+        },
+        {
+          "id": "v02",
+          "arrival": 25,
+          "priority": 0,
+          "load": 8
+        },
+        {
+          "id": "v03",
+          "arrival": 23,
+          "priority": 1,
+          "load": 9
+        },
+        {
+          "id": "v04",
+          "arrival": 57,
+          "priority": 1,
+          "load": 3
+        },
+        {
+          "id": "v05",
+          "arrival": 8,
+          "priority": -2,
+          "load": 4
+        },
+        {
+          "id": "v06",
+          "arrival": 43,
+          "priority": 3,
+          "load": 8
+        },
+        {
+          "id": "v07",
+          "arrival": 16,
+          "priority": 0,
+          "load": 6
+        },
+        {
+          "id": "v08",
+          "arrival": 16,
+          "priority": -1,
+          "load": 3
+        },
+        {
+          "id": "v09",
+          "arrival": 7,
+          "priority": 1,
+          "load": 8
+        },
+        {
+          "id": "v10",
+          "arrival": 43,
+          "priority": 3,
+          "load": 4
+        },
+        {
+          "id": "v11",
+          "arrival": 60,
+          "priority": 0,
+          "load": 5
+        },
+        {
+          "id": "v12",
+          "arrival": 4,
+          "priority": 3,
+          "load": 5
+        },
+        {
+          "id": "v13",
+          "arrival": 40,
+          "priority": 1,
+          "load": 2
+        },
+        {
+          "id": "v14",
+          "arrival": 40,
+          "priority": -2,
+          "load": 4
+        },
+        {
+          "id": "v15",
+          "arrival": 9,
+          "priority": 2,
+          "load": 5
+        },
+        {
+          "id": "v16",
+          "arrival": 55,
+          "priority": 2,
+          "load": 1
+        },
+        {
+          "id": "v17",
+          "arrival": 39,
+          "priority": 2,
+          "load": 1
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "v01",
+          0,
+          2
+        ],
+        [
+          "v05",
+          11,
+          15
+        ],
+        [
+          "v08",
+          22,
+          25
+        ],
+        [
+          "v10",
+          44,
+          48
+        ],
+        [
+          "v17",
+          55,
+          56
+        ],
+        [
+          "v16",
+          56,
+          57
+        ],
+        [
+          "v13",
+          57,
+          59
+        ]
+      ],
+      "waiting": [
+        "v00",
+        "v02",
+        "v03",
+        "v04",
+        "v06",
+        "v07",
+        "v09",
+        "v11",
+        "v12",
+        "v14",
+        "v15"
+      ]
+    }
+  },
+  {
+    "name": "dispatch-3",
+    "input": {
+      "period": 11,
+      "open": 5,
+      "horizon": 62,
+      "vehicles": [
+        {
+          "id": "v00",
+          "arrival": 62,
+          "priority": 2,
+          "load": 5
+        },
+        {
+          "id": "v01",
+          "arrival": 14,
+          "priority": -2,
+          "load": 9
+        },
+        {
+          "id": "v02",
+          "arrival": 45,
+          "priority": -1,
+          "load": 9
+        },
+        {
+          "id": "v03",
+          "arrival": 40,
+          "priority": 3,
+          "load": 7
+        },
+        {
+          "id": "v04",
+          "arrival": 48,
+          "priority": 1,
+          "load": 9
+        },
+        {
+          "id": "v05",
+          "arrival": 68,
+          "priority": 2,
+          "load": 5
+        },
+        {
+          "id": "v06",
+          "arrival": 0,
+          "priority": 3,
+          "load": 4
+        },
+        {
+          "id": "v07",
+          "arrival": 38,
+          "priority": -1,
+          "load": 3
+        },
+        {
+          "id": "v08",
+          "arrival": 10,
+          "priority": 1,
+          "load": 3
+        },
+        {
+          "id": "v09",
+          "arrival": 36,
+          "priority": -1,
+          "load": 5
+        },
+        {
+          "id": "v10",
+          "arrival": 44,
+          "priority": 3,
+          "load": 8
+        },
+        {
+          "id": "v11",
+          "arrival": 50,
+          "priority": 3,
+          "load": 6
+        },
+        {
+          "id": "v12",
+          "arrival": 60,
+          "priority": 2,
+          "load": 7
+        },
+        {
+          "id": "v13",
+          "arrival": 21,
+          "priority": 3,
+          "load": 7
+        },
+        {
+          "id": "v14",
+          "arrival": 43,
+          "priority": 2,
+          "load": 5
+        },
+        {
+          "id": "v15",
+          "arrival": 14,
+          "priority": 3,
+          "load": 5
+        },
+        {
+          "id": "v16",
+          "arrival": 48,
+          "priority": 3,
+          "load": 1
+        },
+        {
+          "id": "v17",
+          "arrival": 24,
+          "priority": 0,
+          "load": 3
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "v06",
+          0,
+          4
+        ],
+        [
+          "v08",
+          11,
+          14
+        ],
+        [
+          "v15",
+          22,
+          27
+        ],
+        [
+          "v17",
+          33,
+          36
+        ],
+        [
+          "v14",
+          44,
+          49
+        ],
+        [
+          "v16",
+          55,
+          56
+        ],
+        [
+          "v07",
+          56,
+          59
+        ]
+      ],
+      "waiting": [
+        "v00",
+        "v01",
+        "v02",
+        "v03",
+        "v04",
+        "v05",
+        "v09",
+        "v10",
+        "v11",
+        "v12",
+        "v13"
+      ]
+    }
+  },
+  {
+    "name": "dispatch-4",
+    "input": {
+      "period": 11,
+      "open": 6,
+      "horizon": 62,
+      "vehicles": [
+        {
+          "id": "v00",
+          "arrival": 46,
+          "priority": 1,
+          "load": 9
+        },
+        {
+          "id": "v01",
+          "arrival": 43,
+          "priority": 3,
+          "load": 3
+        },
+        {
+          "id": "v02",
+          "arrival": 66,
+          "priority": 2,
+          "load": 8
+        },
+        {
+          "id": "v03",
+          "arrival": 1,
+          "priority": 0,
+          "load": 9
+        },
+        {
+          "id": "v04",
+          "arrival": 62,
+          "priority": 0,
+          "load": 5
+        },
+        {
+          "id": "v05",
+          "arrival": 12,
+          "priority": 2,
+          "load": 6
+        },
+        {
+          "id": "v06",
+          "arrival": 11,
+          "priority": 2,
+          "load": 7
+        },
+        {
+          "id": "v07",
+          "arrival": 15,
+          "priority": -1,
+          "load": 5
+        },
+        {
+          "id": "v08",
+          "arrival": 37,
+          "priority": -2,
+          "load": 9
+        },
+        {
+          "id": "v09",
+          "arrival": 27,
+          "priority": 2,
+          "load": 9
+        },
+        {
+          "id": "v10",
+          "arrival": 41,
+          "priority": -1,
+          "load": 6
+        },
+        {
+          "id": "v11",
+          "arrival": 17,
+          "priority": -2,
+          "load": 1
+        },
+        {
+          "id": "v12",
+          "arrival": 41,
+          "priority": -2,
+          "load": 7
+        },
+        {
+          "id": "v13",
+          "arrival": 56,
+          "priority": -2,
+          "load": 6
+        },
+        {
+          "id": "v14",
+          "arrival": 19,
+          "priority": -2,
+          "load": 5
+        },
+        {
+          "id": "v15",
+          "arrival": 38,
+          "priority": -1,
+          "load": 6
+        },
+        {
+          "id": "v16",
+          "arrival": 58,
+          "priority": 0,
+          "load": 3
+        },
+        {
+          "id": "v17",
+          "arrival": 66,
+          "priority": 3,
+          "load": 7
+        }
+      ]
+    },
+    "expected": {
+      "departures": [
+        [
+          "v05",
+          22,
+          28
+        ],
+        [
+          "v07",
+          33,
+          38
+        ],
+        [
+          "v11",
+          38,
+          39
+        ],
+        [
+          "v01",
+          44,
+          47
+        ],
+        [
+          "v15",
+          55,
+          61
+        ]
+      ],
+      "waiting": [
+        "v00",
+        "v02",
+        "v03",
+        "v04",
+        "v06",
+        "v08",
+        "v09",
+        "v10",
+        "v12",
+        "v13",
+        "v14",
+        "v16",
+        "v17"
+      ]
+    }
+  }
+]

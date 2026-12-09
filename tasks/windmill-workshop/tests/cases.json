@@ -1,0 +1,502 @@
+[
+  {
+    "name": "leftovers",
+    "input": {
+      "stock": {
+        "ore": 5,
+        "wood": 6
+      },
+      "recipes": {
+        "axle": {
+          "yield": 2,
+          "ingredients": {
+            "ore": 3
+          }
+        },
+        "wheel": {
+          "yield": 1,
+          "ingredients": {
+            "axle": 2,
+            "wood": 1
+          }
+        },
+        "cart": {
+          "yield": 1,
+          "ingredients": {
+            "wheel": 2,
+            "wood": 2
+          }
+        },
+        "stool": {
+          "yield": 2,
+          "ingredients": {
+            "wood": 1
+          }
+        }
+      },
+      "orders": [
+        {
+          "item": "axle",
+          "count": 1
+        },
+        {
+          "item": "axle",
+          "count": 1
+        },
+        {
+          "item": "stool",
+          "count": 1
+        }
+      ]
+    },
+    "expected": {
+      "stock": {
+        "ore": 2,
+        "wood": 5,
+        "stool": 1
+      },
+      "orders": [
+        {
+          "ok": true,
+          "batches": {
+            "axle": 1
+          }
+        },
+        {
+          "ok": true,
+          "batches": {}
+        },
+        {
+          "ok": true,
+          "batches": {
+            "stool": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "chain",
+    "input": {
+      "stock": {
+        "ore": 6,
+        "wood": 4
+      },
+      "recipes": {
+        "axle": {
+          "yield": 2,
+          "ingredients": {
+            "ore": 3
+          }
+        },
+        "wheel": {
+          "yield": 1,
+          "ingredients": {
+            "axle": 2,
+            "wood": 1
+          }
+        },
+        "cart": {
+          "yield": 1,
+          "ingredients": {
+            "wheel": 2,
+            "wood": 2
+          }
+        },
+        "stool": {
+          "yield": 2,
+          "ingredients": {
+            "wood": 1
+          }
+        }
+      },
+      "orders": [
+        {
+          "item": "cart",
+          "count": 1
+        }
+      ]
+    },
+    "expected": {
+      "stock": {},
+      "orders": [
+        {
+          "ok": true,
+          "batches": {
+            "axle": 2,
+            "wheel": 2,
+            "cart": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "failed-order-atomic",
+    "input": {
+      "stock": {
+        "ore": 6,
+        "wood": 3
+      },
+      "recipes": {
+        "axle": {
+          "yield": 2,
+          "ingredients": {
+            "ore": 3
+          }
+        },
+        "wheel": {
+          "yield": 1,
+          "ingredients": {
+            "axle": 2,
+            "wood": 1
+          }
+        },
+        "cart": {
+          "yield": 1,
+          "ingredients": {
+            "wheel": 2,
+            "wood": 2
+          }
+        },
+        "stool": {
+          "yield": 2,
+          "ingredients": {
+            "wood": 1
+          }
+        }
+      },
+      "orders": [
+        {
+          "item": "cart",
+          "count": 1
+        },
+        {
+          "item": "wheel",
+          "count": 1
+        }
+      ]
+    },
+    "expected": {
+      "stock": {
+        "ore": 3,
+        "wood": 2
+      },
+      "orders": [
+        {
+          "ok": false,
+          "batches": {}
+        },
+        {
+          "ok": true,
+          "batches": {
+            "axle": 1,
+            "wheel": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "existing-products",
+    "input": {
+      "stock": {
+        "cart": 2,
+        "wood": 1
+      },
+      "recipes": {
+        "axle": {
+          "yield": 2,
+          "ingredients": {
+            "ore": 3
+          }
+        },
+        "wheel": {
+          "yield": 1,
+          "ingredients": {
+            "axle": 2,
+            "wood": 1
+          }
+        },
+        "cart": {
+          "yield": 1,
+          "ingredients": {
+            "wheel": 2,
+            "wood": 2
+          }
+        },
+        "stool": {
+          "yield": 2,
+          "ingredients": {
+            "wood": 1
+          }
+        }
+      },
+      "orders": [
+        {
+          "item": "cart",
+          "count": 2
+        },
+        {
+          "item": "stool",
+          "count": 2
+        }
+      ]
+    },
+    "expected": {
+      "stock": {},
+      "orders": [
+        {
+          "ok": true,
+          "batches": {}
+        },
+        {
+          "ok": true,
+          "batches": {
+            "stool": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "no-ingredients",
+    "input": {
+      "stock": {},
+      "recipes": {
+        "slip": {
+          "yield": 4,
+          "ingredients": {}
+        }
+      },
+      "orders": [
+        {
+          "item": "slip",
+          "count": 10
+        }
+      ]
+    },
+    "expected": {
+      "stock": {
+        "slip": 2
+      },
+      "orders": [
+        {
+          "ok": true,
+          "batches": {
+            "slip": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "batch-roundup",
+    "input": {
+      "stock": {
+        "ore": 9
+      },
+      "recipes": {
+        "axle": {
+          "yield": 2,
+          "ingredients": {
+            "ore": 3
+          }
+        },
+        "wheel": {
+          "yield": 1,
+          "ingredients": {
+            "axle": 2,
+            "wood": 1
+          }
+        },
+        "cart": {
+          "yield": 1,
+          "ingredients": {
+            "wheel": 2,
+            "wood": 2
+          }
+        },
+        "stool": {
+          "yield": 2,
+          "ingredients": {
+            "wood": 1
+          }
+        }
+      },
+      "orders": [
+        {
+          "item": "axle",
+          "count": 5
+        }
+      ]
+    },
+    "expected": {
+      "stock": {
+        "axle": 1
+      },
+      "orders": [
+        {
+          "ok": true,
+          "batches": {
+            "axle": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "shared-demand",
+    "input": {
+      "stock": {
+        "ore": 10,
+        "wood": 2
+      },
+      "recipes": {
+        "pin": {
+          "yield": 3,
+          "ingredients": {
+            "ore": 2
+          }
+        },
+        "rod": {
+          "yield": 1,
+          "ingredients": {
+            "pin": 2
+          }
+        },
+        "gate": {
+          "yield": 1,
+          "ingredients": {
+            "pin": 3,
+            "rod": 2,
+            "wood": 1
+          }
+        }
+      },
+      "orders": [
+        {
+          "item": "gate",
+          "count": 1
+        }
+      ]
+    },
+    "expected": {
+      "stock": {
+        "ore": 4,
+        "wood": 1,
+        "pin": 2
+      },
+      "orders": [
+        {
+          "ok": true,
+          "batches": {
+            "pin": 3,
+            "rod": 2,
+            "gate": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "raw-order",
+    "input": {
+      "stock": {
+        "wood": 3
+      },
+      "recipes": {
+        "axle": {
+          "yield": 2,
+          "ingredients": {
+            "ore": 3
+          }
+        },
+        "wheel": {
+          "yield": 1,
+          "ingredients": {
+            "axle": 2,
+            "wood": 1
+          }
+        },
+        "cart": {
+          "yield": 1,
+          "ingredients": {
+            "wheel": 2,
+            "wood": 2
+          }
+        },
+        "stool": {
+          "yield": 2,
+          "ingredients": {
+            "wood": 1
+          }
+        }
+      },
+      "orders": [
+        {
+          "item": "wood",
+          "count": 3
+        },
+        {
+          "item": "ore",
+          "count": 1
+        }
+      ]
+    },
+    "expected": {
+      "stock": {},
+      "orders": [
+        {
+          "ok": true,
+          "batches": {}
+        },
+        {
+          "ok": false,
+          "batches": {}
+        }
+      ]
+    }
+  },
+  {
+    "name": "empty",
+    "input": {
+      "stock": {
+        "wood": 0
+      },
+      "recipes": {
+        "axle": {
+          "yield": 2,
+          "ingredients": {
+            "ore": 3
+          }
+        },
+        "wheel": {
+          "yield": 1,
+          "ingredients": {
+            "axle": 2,
+            "wood": 1
+          }
+        },
+        "cart": {
+          "yield": 1,
+          "ingredients": {
+            "wheel": 2,
+            "wood": 2
+          }
+        },
+        "stool": {
+          "yield": 2,
+          "ingredients": {
+            "wood": 1
+          }
+        }
+      },
+      "orders": []
+    },
+    "expected": {
+      "stock": {},
+      "orders": []
+    }
+  }
+]
